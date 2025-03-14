@@ -1,5 +1,6 @@
 .background {
     display: flex;
+    flex-direction: column;
     background-color: #f2f2f7;
     margin: 0px;
     padding: 0px;
