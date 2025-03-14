@@ -82,7 +82,7 @@
     padding-bottom: 4px;
     box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
     flex-direction: column;
-    margin-bottom: 160px;
+    margin-bottom: 200px;
 }
 .notification {
     height: 32px;
@@ -321,7 +321,7 @@
         padding-bottom: 4px;
         box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
         flex-direction: column;
-        margin-bottom: 160px;
+        margin-bottom: 200px;
     }
     .notification {
         height: 32px;
