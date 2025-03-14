@@ -233,7 +233,7 @@
     align-items: center;
     font-family: 'Pretendard';
     color: #113972;
-    gap: 4px;
+    gap: 2px;
 }
   
 
@@ -472,6 +472,6 @@
         align-items: center;
         font-family: 'Pretendard';
         color: #ffffff;
-        gap: 4px;
+        gap: 2px;
     }
 }
