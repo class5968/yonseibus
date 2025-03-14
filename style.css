@@ -1,4 +1,5 @@
 .background {
+    display: flex;
     background-color: #f2f2f7;
     margin: 0px;
     padding: 0px;
