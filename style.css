@@ -28,6 +28,7 @@
     height: 32px; 
     margin-right: 16px;
     margin-left: 16px;
+    margin-bottom: 8px;
     background-color: #ffffff;
     border: 1px solid #D1D1D6;
     border-radius: 8px;
@@ -77,6 +78,7 @@
     background-color: #ffffff;
     border: 1px solid #D1D1D6;
     margin: 16px;
+    margin-top: 0px;
     border-radius: 8px;
     padding-left: 8px;
     padding-right: 8px;

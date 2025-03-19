@@ -28,6 +28,7 @@
     height: 32px; 
     margin-right: 16px;
     margin-left: 16px;
+    margin-bottom: 8px;
     background-color: #ffffff;
     border: 1px solid #D1D1D6;
     border-radius: 8px;
@@ -53,6 +54,7 @@
     margin: 0px;
     padding: 0px;
     box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
+    text-decoration: none;
 }
 .notselected {
     display: flex;
@@ -69,12 +71,14 @@
     border-radius: 4px;
     margin: 0px;
     padding: 0px;
+    text-decoration: none;
 }
 .timetable {
     display: flex;
     background-color: #ffffff;
     border: 1px solid #D1D1D6;
     margin: 16px;
+    margin-top: 0px;
     border-radius: 8px;
     padding-left: 8px;
     padding-right: 8px;
@@ -292,6 +296,7 @@
         margin: 0px;
         padding: 0px;
         box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
+        text-decoration: none;
     }
     .notselected {
         display: flex;
@@ -308,6 +313,7 @@
         border-radius: 4px;
         margin: 0px;
         padding: 0px;
+        text-decoration: none;
     }
     .timetable {
         display: flex;
