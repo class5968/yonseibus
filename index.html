@@ -258,7 +258,7 @@
                 <div style="color: #113972; font-family: 'pretendard'; font-weight: 500; font-size: 12px; line-height: 16px;" id="doneornot">학생회관 기준</div>
             </div>
             <div style="color: #113972; font-family: 'pretendard'; font-weight: 500; font-size: 24px; line-height: 30px;" id="bus-info">
-                15분 뒤 12:45 도착
+                15분 뒤 12:45 출발
             </div>
         </div>
     </div>
@@ -277,7 +277,7 @@
             if (busMinutes > currentMinutes) {
                 let remainingMinutes = busMinutes - currentMinutes;
                 document.getElementById("bus-info").innerText =
-                    `${remainingMinutes}분 뒤 ${time} 도착`;
+                    `${remainingMinutes}분 뒤 ${time} 출발`;
                 
                 return;
             }
