@@ -287,5 +287,7 @@
 
     getNextBus();
     setInterval(getNextBus, 60000); // 1분마다 업데이트
+
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 </html>
