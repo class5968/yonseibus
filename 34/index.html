@@ -545,7 +545,14 @@ function getNextBusTime(schedule) {
 
         if (busTime > currentTime) {
             let minutesLeft = busTime - currentTime;
-            return `${minutesLeft}분 뒤 ${time} 출발`;
+            let hours = Math.floor(minutesLeft / 60);
+            let minutes = minutesLeft % 60;
+
+            if (hours > 0) {
+                return `${hours}시간 ${minutes}분 뒤 ${time} 출발`;
+            } else {
+                return `${minutes}분 뒤 ${time} 출발`;
+            }
         }
     }
     return "오늘 운행 종료";
