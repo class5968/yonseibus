@@ -188,7 +188,7 @@
     gap: 0px;
     border: 1px solid #D1D1D6;
     display: flex;
-    border-radius: 16px;
+    border-radius: 8px;
     flex-direction: column;
     align-self: stretch;
 }
@@ -493,7 +493,7 @@
         gap: 0px;
         border: 1px solid #1c1c1e;
         display: flex;
-        border-radius: 16px;
+        border-radius: 8px;
         flex-direction: column;
         align-self: stretch;
     }
