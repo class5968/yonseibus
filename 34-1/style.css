@@ -48,7 +48,7 @@
     justify-content: center;
     align-items: center;
     font-family: 'Pretendard';
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     border-radius: 4px;
     margin: 0px;
@@ -66,7 +66,7 @@
     justify-content: center;
     align-items: center;
     font-family: 'Pretendard';
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     border-radius: 4px;
     margin: 0px;
@@ -97,7 +97,7 @@
     justify-content: center;
     width: 100%;
     font-family: 'Pretendard';
-    font-size: 10px;
+    font-size: 8px;
     font-weight: 600;
     color: rgba(0, 0, 0, 0.5);
 }
@@ -123,7 +123,7 @@
     justify-content: center;
     width: 100%;
     font-family: 'Pretendard';
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     color: #113972;
 }
@@ -136,7 +136,7 @@
     justify-content: center;
     width: 100%;
     font-family: 'Pretendard';
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     color: #000000;
 }
@@ -149,7 +149,7 @@
     justify-content: center;
     width: 100%;
     font-family: 'Pretendard';
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
     color: #000000;
 }
@@ -279,7 +279,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    border-radius: 16px;
+    border-radius: 8px;
     border: 1px solid #D1D1D6;
     box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
     text-decoration: none;
@@ -287,23 +287,23 @@
 .whenbusnumber {
     color: rgba(0, 0, 0, 0.5);
     font-family: 'Pretendard';
-    font-size: 12px;
+    font-size: 10px;
     line-height: 20px;
-    font-weight: 600;
+    font-weight: 500;
 }
 .whenbuseta {
     color: #113972;
     font-family: 'Pretendard';
     font-size: 24px;
     line-height: 30px;
-    font-weight: 600;
+    font-weight: 500;
 }
 .whenbustime {
     color: #113972;
     font-family: 'Pretendard';
     font-size: 12px;
     line-height: 20px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -351,7 +351,7 @@
         justify-content: center;
         align-items: center;
         font-family: 'Pretendard';
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 600;
         border-radius: 4px;
         margin: 0px;
@@ -369,7 +369,7 @@
         justify-content: center;
         align-items: center;
         font-family: 'Pretendard';
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 600;
         border-radius: 4px;
         margin: 0px;
@@ -400,7 +400,7 @@
         justify-content: center;
         width: 100%;
         font-family: 'Pretendard';
-        font-size: 10px;
+        font-size: 8px;
         font-weight: 600;
         color: rgba(255, 255, 255, 0.5);
     }
@@ -426,7 +426,7 @@
         justify-content: center;
         width: 100%;
         font-family: 'Pretendard';
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 600;
         color: #ffffff;
     }
@@ -439,7 +439,7 @@
         justify-content: center;
         width: 100%;
         font-family: 'Pretendard';
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 600;
         color: #ffffff;
     }
@@ -452,7 +452,7 @@
         justify-content: center;
         width: 100%;
         font-family: 'Pretendard';
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 400;
         color: #ffffff;
     }
@@ -471,7 +471,7 @@
     }
     .bottomcard {
         margin: 8px;
-        padding: 16px;
+        padding: 8px;
         background-color: rgba(28, 28, 30, 0.64);
         box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.12);
         backdrop-filter: blur(25px);
@@ -583,7 +583,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    border-radius: 16px;
+    border-radius: 8px;
     border: 1px solid #3a3a3c;
     box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
     text-decoration: none;
@@ -591,7 +591,7 @@
 .whenbusnumber {
     color: rgba(255, 255, 255, 0.5);
     font-family: 'Pretendard';
-    font-size: 12px;
+    font-size: 10px;
     line-height: 20px;
     font-weight: 600;
 }
