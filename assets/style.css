@@ -425,6 +425,19 @@
         font-weight: 600;
         color: rgba(255, 255, 255, 0.5);
     }
+.disclaimer {
+    height: 32px;
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-family: 'Pretendard';
+    font-size: 8px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+}
     .divider {
         height: 1px;
         width: 100%;
