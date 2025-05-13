@@ -31,7 +31,7 @@
     margin-left: 16px;
     margin-bottom: 8px;
     background-color: #ffffff;
-    border: 1px solid #D1D1D6;
+    border: 1px solid #ffffff;
     border-radius: 8px;
     padding: 4px;
     padding-left: 3px;
@@ -42,7 +42,7 @@
 .selected {
     display: flex;
     background-color: #ffffff;
-    border: 1px solid #f2f2f7;
+    border: 1px solid #ffffff;
     height: 32px;
     color: #113972;
     width: 100%;
@@ -77,14 +77,14 @@
 .timetable {
     display: flex;
     background-color: #ffffff;
-    border: 1px solid #D1D1D6;
+    border: 1px solid #ffffff;
     margin: 16px;
     margin-top: 0px;
     border-radius: 8px;
     padding-left: 8px;
     padding-right: 8px;
-    padding-top: 4px;
-    padding-bottom: 4px;
+    padding-top: 0px;
+    padding-bottom: 0px;
     box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
     flex-direction: column;
     margin-bottom: 200px;
@@ -118,7 +118,7 @@
 .divider {
     height: 1px;
     width: 100%;
-    background-color: #D1D1D6;
+    background-color: #f2f2f7;
     margin: 0px;
     padding: 0px;
     border: none;
@@ -187,7 +187,7 @@
     box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.12);
     backdrop-filter: blur(25px);
     gap: 0px;
-    border: 1px solid #D1D1D6;
+    border: 1px solid rgba(255, 255, 255, 0.00);
     display: flex;
     border-radius: 8px;
     flex-direction: column;
@@ -351,7 +351,7 @@
         margin-left: 16px;
         margin-bottom: 8px;
         background-color: #1C1C1E;
-        border: 1px solid #3A3A3C;
+        border: 1px solid #1c1c1e;
         border-radius: 8px;
         padding: 4px;
         gap: 4px;
@@ -360,7 +360,7 @@
     .selected {
         display: flex;
         background-color: #1c1c1e;
-        border: 1px solid #3a3a3c;
+        border: 1px solid #1c1c1e;
         height: 32px;
         color: #ffffff;
         width: 100%;
@@ -395,7 +395,7 @@
     .timetable {
         display: flex;
         background-color: #1c1c1e;
-        border: 1px solid #3A3A3C;
+        border: 1px solid #1c1c1e;
         margin: 16px;
         border-radius: 8px;
         padding-left: 8px;
@@ -492,7 +492,7 @@
         box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.12);
         backdrop-filter: blur(25px);
         gap: 0px;
-        border: 1px solid #1c1c1e;
+        border: 1px solid rgba(0, 0, 0, 0.00);
         display: flex;
         border-radius: 8px;
         flex-direction: column;
