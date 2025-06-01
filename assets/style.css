@@ -313,6 +313,7 @@
     font-size: 24px;
     line-height: 30px;
     font-weight: 500;
+    overflow-x: visible;
 }
 .whenbustime {
     color: #113972;
@@ -335,6 +336,7 @@
     border: 1px solid #ffffff;
     box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);
     text-decoration: none;
+    overflow-x: visible;
 }
 .left {
     display: flex;
@@ -342,13 +344,20 @@
     flex: 1;
     align-items: left;
     justify-content: left;
+    white-space: nowrap;
 }
 .right {
     width: 24px;
     height: 24px;
     background-image: url(/assets/right_light.png);
 }
-
+.midrow {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
 @media (prefers-color-scheme: dark) {
     .background {
     display: flex;
@@ -699,5 +708,12 @@
     width: 24px;
     height: 24px;
     background-image: url(/assets/right_dark.png);
+}
+.midrow {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
 }
 }

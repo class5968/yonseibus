@@ -46,14 +46,16 @@
                     <div class="whenbusnumber">
                         원주 버스 30
                     </div>
-                    <div class="whenbuseta" id="eta30">
-                        3분 후
+                    <div class="midrow">
+                        <div class="whenbuseta" id="eta30">
+                            3분 후
+                        </div>
+                        <div class="right">
+                        </div>
                     </div>
                     <div class="whenbustime" id="time30">
                         12:45
                     </div>
-                </div>
-                <div class="right">
                 </div>
             </a>
             <a class="whenbusnew" href="/34">
@@ -61,14 +63,16 @@
                     <div class="whenbusnumber">
                         원주 버스 34
                     </div>
-                    <div class="whenbuseta" id="eta34">
-                        3분 후
+                    <div class="midrow">
+                        <div class="whenbuseta" id="eta34">
+                            3분 후
+                        </div>
+                        <div class="right">
+                        </div>
                     </div>
                     <div class="whenbustime" id="time34">
                         12:45
                     </div>
-                </div>
-                <div class="right">
                 </div>
             </a>
             <a class="whenbusnew" href="/34-1">
@@ -76,14 +80,16 @@
                     <div class="whenbusnumber">
                         원주 버스 34-1
                     </div>
-                    <div class="whenbuseta" id="eta341">
-                        3분 후
+                    <div class="midrow">
+                        <div class="whenbuseta" id="eta341">
+                            3분 후
+                        </div>
+                        <div class="right">
+                        </div>
                     </div>
                     <div class="whenbustime" id="time341">
                         12:45
                     </div>
-                </div>
-                <div class="right">
                 </div>
             </a>
         </div>
@@ -118,12 +124,26 @@ function getNextBusTime(busNumber) {
         let busTime = h * 60 + m;
         
         if (busTime > currentTime) {
-            let minutesLeft = busTime - currentTime;
-            
-            document.getElementById(`eta${busNumber}`).innerText = `${minutesLeft}분`;
-            document.getElementById(`time${busNumber}`).innerText = time;
-            return;
-        }
+    let minutesLeft = busTime - currentTime;
+    let hours = Math.floor(minutesLeft / 60);
+    let minutes = minutesLeft % 60;
+
+    // 시간 문자열 파싱 후 앞자리 0 제거
+    let [h, m] = time.split(":").map(Number); // Number()로 앞자리 0 자동 제거
+    let formattedTime = `${h}:${String(m).padStart(2, "0")}`; // 분은 항상 두 자리
+
+    // ETA에 표시 (예: 7:05)
+    document.getElementById(`eta${busNumber}`).innerText = formattedTime;
+
+    // N시간 N분 후 출발
+    let timeStr = "";
+    if (hours > 0) timeStr += `${hours}시간 `;
+    timeStr += `${minutes}분 후`;
+
+    document.getElementById(`time${busNumber}`).innerText = timeStr;
+    return;
+}
+
     }
 
     // 운행 종료 시 처리
