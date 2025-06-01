@@ -325,6 +325,7 @@
     background-color: #ffffff;
     width: 100%;
     padding: 16px;
+    padding-right: 8px;
     gap: 0px;
     display: flex;
     flex-direction: row;
@@ -676,6 +677,7 @@
     background-color: #1c1c1e;
     width: 100%;
     padding: 16px;
+    padding-right: 8px;
     gap: 0px;
     display: flex;
     flex-direction: row;
