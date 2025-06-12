@@ -202,7 +202,7 @@
     width: 100%;
     color: rgba(0, 0, 0, 0.5);
     font-family: 'Pretendard';
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 500;
     line-height: 24px;
     margin: 0px;
@@ -226,7 +226,7 @@
     width: 100%;
     color: #113972;
     font-family: 'Pretendard';
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 30px;
     margin: 0px;
@@ -310,7 +310,7 @@
 .whenbuseta {
     color: #113972;
     font-family: 'Pretendard';
-    font-size: 24px;
+    font-size: 20px;
     line-height: 30px;
     font-weight: 500;
     overflow-x: visible;
@@ -326,7 +326,7 @@
     background-color: #ffffff;
     width: 100%;
     padding: 16px;
-    padding-right: 8px;
+    padding-right: 2px;
     gap: 0px;
     display: flex;
     flex-direction: row;
@@ -561,7 +561,7 @@
         width: 100%;
         color: rgba(255, 255, 255, 0.5);
         font-family: 'Pretendard';
-        font-size: 20px;
+        font-size: 16px;
         font-weight: 500;
         line-height: 24px;
         margin: 0px;
@@ -585,7 +585,7 @@
         width: 100%;
         color: #ffffff;
         font-family: 'Pretendard';
-        font-size: 24px;
+        font-size: 20px;
         font-weight: 600;
         line-height: 30px;
         margin: 0px;
@@ -670,7 +670,7 @@
 .whenbuseta {
     color: #ffffff;
     font-family: 'Pretendard';
-    font-size: 24px;
+    font-size: 20px;
     line-height: 30px;
     font-weight: 600;
 }
@@ -686,7 +686,7 @@
     background-color: #1c1c1e;
     width: 100%;
     padding: 16px;
-    padding-right: 8px;
+    padding-right: 2px;
     gap: 0px;
     display: flex;
     flex-direction: row;
