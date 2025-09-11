@@ -362,7 +362,7 @@
 .privacybutton {
     color: rgba(0, 0, 0, 0.64);
     position:fixed;
-    bottom: 0px;
+    bottom: env(safe-area-inset-bottom);
     align-self: center;
     height: 48px;
     width: 100vw;
@@ -738,7 +738,7 @@
 .privacybutton {
     color: rgba(255, 255, 255, 0.64);
     position:fixed;
-    bottom: 0px;
+    bottom: env(safe-area-inset-bottom);
     align-self: center;
     height: 48px;
     width: 100vw;
