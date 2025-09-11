@@ -360,7 +360,7 @@
     justify-content: space-between;
 }
 .privacybutton {
-    color: rgba(255, 255, 255, 0.64);
+    color: rgba(0, 0, 0, 0.64);
     position:fixed;
     bottom: 0px;
     align-self: center;
