@@ -358,6 +358,22 @@
     align-items: center;
     justify-content: space-between;
 }
+.privacybutton {
+    color: rgba(255, 255, 255, 0.64);
+    position:fixed;
+    bottom: 0px;
+    align-self: center;
+    height: 48px;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: 'Pretendard';
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+}
 @media (prefers-color-scheme: dark) {
     .background {
     display: flex;
@@ -638,11 +654,13 @@
     height: fit-content;
     position: fixed;
     display: flex;
+    align-items: center;
 }
 .whenthef {
     display: flex;
     gap: 8px;
     padding: 16px;
+    padding-bottom: 48px;
     width: 100%;
 }
 .whenbus {
@@ -715,5 +733,21 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+}
+.privacybutton {
+    color: rgba(255, 255, 255, 0.64);
+    position:fixed;
+    bottom: 0px;
+    align-self: center;
+    height: 48px;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: 'Pretendard';
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
 }
 }
