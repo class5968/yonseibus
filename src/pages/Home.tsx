@@ -109,15 +109,15 @@ function Home() {
       paddingTop: 'env(safe-area-inset-top)'
     }}>
       {/* 배경 이미지 */}
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: 'url(/resources/images/index-background.png)',
         }}
       />
-      
+
       {/* 어두운 그라데이션 오버레이 */}
-      <div 
+      <div
         className="absolute inset-0"
         style={{
           background: 'linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.32) 100%)'
@@ -146,17 +146,25 @@ function Home() {
 
         {/* 개인정보처리방침 링크 */}
         <div className="w-full max-w-[480px] h-10 flex items-center justify-center">
-          <Link 
-            to="/privacy" 
-            className={`text-xs font-semibold transition-colors ${
-              isPWA 
-                ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80' 
+          <Link
+            to="/privacy"
+            className={`text-xs font-semibold transition-colors ${isPWA
+                ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80'
                 : 'text-white/64 hover:text-white/80'
-            }`}
+              }`}
           >
             개인정보처리방침
           </Link>
-          <Link to="/pwa" className={`text-xs font-semibold transition-colors ${isPWA ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80' : 'text-white/64 hover:text-white/80'}`}>PWA</Link>
+          <span
+            onClick={() => setIsPWA(true)}
+            className={`text-xs font-semibold transition-colors ${isPWA
+                ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80'
+                : 'text-white/64 hover:text-white/80'
+            }`}
+
+          >
+            PWA 전환
+          </span>
         </div>
 
         {/* 버스 카드 리스트 */}
@@ -169,11 +177,30 @@ function Home() {
           <div className="flex flex-row gap-2">
             {/* 30번 버스 */}
             {isPWA ? (
-              <button 
+              <button
                 onClick={() => setSelectedBus('30')}
-                className="flex-1"
+                className="flex-1 text-left"
               >
                 <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
+                  <div className="flex flex-col flex-1 gap-0 text-left">
+                    <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
+                      원주 버스 30
+                    </span>
+                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                      {nextBus30.time || '-'}
+                    </span>
+                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '없음'}
+                    </span>
+                  </div>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
+                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
+                  </svg>
+                </div>
+              </button>
+            ) : (
+              <Link to="/bus/30" className="flex-1">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
                   <div className="flex flex-col flex-1 gap-0">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 30
@@ -186,38 +213,38 @@ function Home() {
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
-                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white"/>
+                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
                   </svg>
                 </div>
-              </button>
-            ) : (
-              <Link to="/bus/30" className="flex-1">
-              <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
-                <div className="flex flex-col flex-1 gap-0">
-                  <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
-                    원주 버스 30
-                  </span>
-                  <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                    {nextBus30.time || '-'}
-                  </span>
-                  <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                    {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '없음'}
-                  </span>
-                </div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
-                  <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white"/>
-                </svg>
-              </div>
-            </Link>
+              </Link>
             )}
 
             {/* 34번 버스 */}
             {isPWA ? (
-              <button 
+              <button
                 onClick={() => setSelectedBus('34')}
-                className="flex-1"
+                className="flex-1 text-left"
               >
                 <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
+                  <div className="flex flex-col flex-1 gap-0 text-left">
+                    <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
+                      원주 버스 34
+                    </span>
+                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                      {nextBus34.time || '-'}
+                    </span>
+                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                      {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '없음'}
+                    </span>
+                  </div>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
+                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
+                  </svg>
+                </div>
+              </button>
+            ) : (
+              <Link to="/bus/34" className="flex-1">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
                   <div className="flex flex-col flex-1 gap-0">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 34
@@ -230,39 +257,20 @@ function Home() {
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
-                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white"/>
+                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
                   </svg>
                 </div>
-              </button>
-            ) : (
-              <Link to="/bus/34" className="flex-1">
-              <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
-                <div className="flex flex-col flex-1 gap-0">
-                  <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
-                    원주 버스 34
-                  </span>
-                  <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                    {nextBus34.time || '-'}
-                  </span>
-                  <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                    {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '없음'}
-                  </span>
-                </div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
-                  <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white"/>
-                </svg>
-              </div>
-            </Link>
+              </Link>
             )}
 
             {/* 34-1번 버스 */}
             {isPWA ? (
-              <button 
+              <button
                 onClick={() => setSelectedBus('34-1')}
-                className="flex-1"
+                className="flex-1 text-left"
               >
                 <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
-                  <div className="flex flex-col flex-1 gap-0">
+                  <div className="flex flex-col flex-1 gap-0 text-left">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
                       원주 버스 34-1
                     </span>
@@ -274,29 +282,29 @@ function Home() {
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
-                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white"/>
+                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
                   </svg>
                 </div>
               </button>
             ) : (
               <Link to="/bus/34-1" className="flex-1">
-              <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
-                <div className="flex flex-col flex-1 gap-0">
-                  <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
-                    원주 버스 34-1
-                  </span>
-                  <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                    {nextBus341.time || '-'}
-                  </span>
-                  <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                    {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '없음'}
-                  </span>
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
+                  <div className="flex flex-col flex-1 gap-0">
+                    <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
+                      원주 버스 34-1
+                    </span>
+                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                      {nextBus341.time || '-'}
+                    </span>
+                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                      {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '없음'}
+                    </span>
+                  </div>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
+                    <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
+                  </svg>
                 </div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
-                  <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white"/>
-                </svg>
-              </div>
-            </Link>
+              </Link>
             )}
           </div>
         </div>
