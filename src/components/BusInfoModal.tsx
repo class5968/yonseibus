@@ -15,14 +15,12 @@ export function BusInfoModal({ busNumber, busName, minutesUntil, time, onClose }
   const [isDragging, setIsDragging] = useState(false)
   const [startY, setStartY] = useState(0)
   const [startX, setStartX] = useState(0)
-  const [currentY, setCurrentY] = useState(0)
   const [translateY, setTranslateY] = useState(0)
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setIsDragging(true)
     setStartY(e.touches[0].clientY)
     setStartX(e.touches[0].clientX)
-    setCurrentY(e.touches[0].clientY)
   }
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -39,7 +37,6 @@ export function BusInfoModal({ busNumber, busName, minutesUntil, time, onClose }
     
     // 아래로만 드래그 가능
     if (deltaY > 0) {
-      setCurrentY(touch.clientY)
       setTranslateY(deltaY)
       
       // 브라우저 기본 스크롤 방지
