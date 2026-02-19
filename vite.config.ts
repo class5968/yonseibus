@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['resources/images/favicon.ico', 'resources/images/apple-touch-icon.png'],
       manifest: {
-        name: 'Vite React PWA',
-        short_name: 'React PWA',
-        description: 'React PWA with Vite',
+        name: '연세버스',
+        short_name: '연세버스',
+        description: '연세버스 v2',
         theme_color: '#ffffff',
         display: 'standalone',
         icons: [
