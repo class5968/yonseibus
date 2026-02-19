@@ -11,7 +11,7 @@ function Home() {
   const [nextBus30, setNextBus30] = useState<NextBusInfo>({ minutesUntil: null, time: null })
   const [nextBus34, setNextBus34] = useState<NextBusInfo>({ minutesUntil: null, time: null })
   const [nextBus341, setNextBus341] = useState<NextBusInfo>({ minutesUntil: null, time: null })
-  const [selectedBus, setSelectedBus] = useState<{ number: string; name: string; info: NextBusInfo } | null>(null)
+  const [selectedBus, setSelectedBus] = useState<string | null>(null)
   const [isPWA, setIsPWA] = useState(false)
 
   useEffect(() => {
@@ -169,7 +169,7 @@ function Home() {
             {/* 30번 버스 */}
             {isPWA ? (
               <button 
-                onClick={() => setSelectedBus({ number: '30', name: '원주 버스 30', info: nextBus30 })}
+                onClick={() => setSelectedBus('30')}
                 className="flex-1"
               >
                 <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
@@ -213,7 +213,7 @@ function Home() {
             {/* 34번 버스 */}
             {isPWA ? (
               <button 
-                onClick={() => setSelectedBus({ number: '34', name: '원주 버스 34', info: nextBus34 })}
+                onClick={() => setSelectedBus('34')}
                 className="flex-1"
               >
                 <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
@@ -257,7 +257,7 @@ function Home() {
             {/* 34-1번 버스 */}
             {isPWA ? (
               <button 
-                onClick={() => setSelectedBus({ number: '34-1', name: '원주 버스 34-1', info: nextBus341 })}
+                onClick={() => setSelectedBus('34-1')}
                 className="flex-1"
               >
                 <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pl-4 pr-2 py-4 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
@@ -304,10 +304,7 @@ function Home() {
       {/* PWA 모달 */}
       {isPWA && selectedBus && (
         <BusInfoModal
-          busNumber={selectedBus.number}
-          busName={selectedBus.name}
-          minutesUntil={selectedBus.info.minutesUntil}
-          time={selectedBus.info.time}
+          busNumber={selectedBus}
           onClose={() => setSelectedBus(null)}
         />
       )}
