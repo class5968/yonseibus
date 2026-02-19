@@ -156,6 +156,7 @@ function Home() {
           >
             개인정보처리방침
           </Link>
+          <Link to="/pwa" className={`text-xs font-semibold transition-colors ${isPWA ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80' : 'text-white/64 hover:text-white/80'}`}>PWA</Link>
         </div>
 
         {/* 버스 카드 리스트 */}
