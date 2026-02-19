@@ -1,0 +1,41 @@
+import path from 'path'
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['resources/images/favicon.ico', 'resources/images/apple-touch-icon.png'],
+      manifest: {
+        name: 'Vite React PWA',
+        short_name: 'React PWA',
+        description: 'React PWA with Vite',
+        theme_color: '#ffffff',
+        display: 'standalone',
+        icons: [
+          {
+            src: 'resources/images/pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png'
+          },
+          {
+            src: 'resources/images/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png'
+          }
+        ]
+      }
+    })
+  ],
+  resolve: {
+    alias: {
+      "@src": path.resolve(__dirname, "./src"),
+      "@resources": path.resolve(__dirname, "./public/resources"),
+    }
+  }
+})
