@@ -3,16 +3,22 @@ interface NextBusCardProps {
   minutesUntil: number | null
   time: string | null
   fixed?: boolean
+  isDarkMode?: boolean
 }
 
-export function NextBusCard({ busNumber, minutesUntil, time, fixed = false }: NextBusCardProps) {
+export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDarkMode = false }: NextBusCardProps) {
+  const gradientBg = isDarkMode 
+    ? 'linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, 0.64) 100%)'
+    : 'linear-gradient(180deg, rgba(247, 247, 249, 0) 0%, rgba(247, 247, 249, 0.64) 100%)'
+  
   return (
     <div 
       className={`${fixed ? 'fixed' : 'absolute'} bottom-0 left-0 right-0 p-3`}
       style={{
         paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))',
-        background: 'linear-gradient(180deg, rgba(247, 247, 249, 0) 0%, rgba(247, 247, 249, 0.64) 100%)',
+        background: gradientBg,
         backdropFilter: 'blur(4px)',
+        WebkitBackdropFilter: 'blur(4px)',
         pointerEvents: 'none',
         ...(fixed && { maxWidth: '480px', margin: '0 auto' })
       }}

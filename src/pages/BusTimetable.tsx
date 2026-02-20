@@ -146,7 +146,7 @@ function BusTimetable() {
       return (
         <div className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-2 overflow-x-auto">
           <div className="px-2 py-2.5 mb-1">
-            <p className="text-[11px] font-semibold leading-5 text-center text-black/50 dark:text-white/50">
+            <p className="text-[11px] font-semibold leading-5 text-black/50 dark:text-white/50 text-center">
               {data.notification}
             </p>
           </div>
@@ -224,7 +224,7 @@ function BusTimetable() {
       return (
         <div className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-2 overflow-x-auto">
           <div className="px-2 py-2.5 mb-1">
-            <p className="text-[10px] font-semibold leading-5 text-black/50 dark:text-white/50">
+            <p className="text-[11px] font-semibold leading-5 text-black/50 dark:text-white/50 text-center">
               {data.notification}
             </p>
           </div>
@@ -302,7 +302,7 @@ function BusTimetable() {
       return (
         <div className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-2 overflow-x-auto">
           <div className="px-2 py-2.5 mb-1">
-            <p className="text-[10px] font-semibold leading-5 text-black/50 dark:text-white/50">
+            <p className="text-[11px] font-semibold leading-5 text-black/50 dark:text-white/50 text-center">
               {data.notification}
             </p>
           </div>
@@ -435,6 +435,7 @@ function BusTimetable() {
           minutesUntil={nextBus.minutesUntil}
           time={nextBus.time}
           fixed={true}
+          isDarkMode={isDarkMode}
         />
       )}
     </div>
