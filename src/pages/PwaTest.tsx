@@ -48,11 +48,8 @@ function PwaTest() {
         </div>
 
         {/* 버스 카드 리스트 */}
-        <div className="w-full max-w-[480px] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px]" style={{
-          paddingTop: '0.75rem',
-          paddingLeft: '0.75rem',
-          paddingRight: '0.75rem',
-          paddingBottom: '0.75rem'
+        <div className="w-full max-w-[480px] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] p-3" style={{
+          paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))'
         }}>
           <div className="flex flex-row gap-2">
             {/* 30번 버스 */}
