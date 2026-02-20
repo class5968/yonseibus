@@ -20,19 +20,6 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
         ...(fixed && { maxWidth: '480px', margin: '0 auto' })
       }}
     >
-      {/* 블러 배경 레이어 - PWA 모드에서만 표시 */}
-      {isPWA && (
-        <div
-          className="absolute inset-0"
-          style={{
-            background: gradientBg,
-            backdropFilter: 'blur(4px)',
-            WebkitBackdropFilter: 'blur(4px)',
-            zIndex: 0
-          }}
-        />
-      )}
-      
       {/* 카드 */}
       <div 
         className="relative p-3"
@@ -41,9 +28,23 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
           zIndex: 1
         }}
       >
+        {/* 블러 배경 레이어 - PWA 모드에서만 표시, 카드 뒤에만 */}
+        {isPWA && (
+          <div
+            className="absolute left-0 right-0 bottom-0"
+            style={{
+              top: '50%',
+              background: gradientBg,
+              backdropFilter: 'blur(4px)',
+              WebkitBackdropFilter: 'blur(4px)',
+              zIndex: -1
+            }}
+          />
+        )}
+        
         <div
-          className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-4 shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)]"
-          style={{ pointerEvents: 'auto' }}
+          className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-4 shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)] relative"
+          style={{ pointerEvents: 'auto', zIndex: 2 }}
         >
           <div className="flex flex-col gap-0">
             <span className="text-xs font-semibold leading-[20px] text-black/50 dark:text-white/50">
