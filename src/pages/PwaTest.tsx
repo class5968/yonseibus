@@ -5,9 +5,7 @@ function PwaTest() {
   const [selectedBus, setSelectedBus] = useState<string | null>(null)
 
   return (
-    <div className="min-h-screen flex flex-col justify-end items-center relative overflow-hidden" style={{
-      paddingTop: 'env(safe-area-inset-top)'
-    }}>
+    <div className="min-h-screen flex flex-col justify-end items-center relative overflow-hidden">
       {/* 배경 이미지 */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -27,9 +25,7 @@ function PwaTest() {
       {/* 컨텐츠 */}
       <div className="relative z-10 w-full flex flex-col justify-end items-center min-h-screen">
         {/* 헤더 */}
-        <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4" style={{
-          paddingTop: 'max(1rem, env(safe-area-inset-top))'
-        }}>
+        <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">
               <img
@@ -56,7 +52,7 @@ function PwaTest() {
           paddingTop: '0.75rem',
           paddingLeft: '0.75rem',
           paddingRight: '0.75rem',
-          paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))'
+          paddingBottom: '0.75rem'
         }}>
           <div className="flex flex-row gap-2">
             {/* 30번 버스 */}

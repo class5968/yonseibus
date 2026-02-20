@@ -17,6 +17,8 @@ body {
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     background-color: #f8f9fa;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -5,14 +5,9 @@ function Privacy() {
   useScrollable()
 
   return (
-    <div className="min-h-screen bg-[#121212] dark:bg-[#121212] text-white" style={{
-      paddingTop: 'env(safe-area-inset-top)',
-      paddingBottom: 'env(safe-area-inset-bottom)'
-    }}>
+    <div className="min-h-screen bg-[#121212] dark:bg-[#121212] text-white">
       {/* Header */}
-      <div className="sticky bg-[#121212] dark:bg-[#121212] z-10" style={{
-        top: 'env(safe-area-inset-top)'
-      }}>
+      <div className="sticky top-0 bg-[#121212] dark:bg-[#121212] z-10">
         <div className="flex items-center justify-between px-2 py-2">
           <Link to="/" className="flex items-center gap-2 px-2 py-2">
             <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">

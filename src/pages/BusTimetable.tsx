@@ -337,10 +337,7 @@ function BusTimetable() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#1A1A1A] flex flex-col" style={{
-      paddingTop: 'env(safe-area-inset-top)',
-      paddingBottom: 'env(safe-area-inset-bottom)'
-    }}>
+    <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#1A1A1A] flex flex-col">
       <div className="flex-1 flex flex-col items-center w-full max-w-[480px] mx-auto">
         {/* 헤더 */}
         <div className="w-full flex justify-between items-center p-[8px]">

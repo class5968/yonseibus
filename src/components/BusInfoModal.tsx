@@ -353,12 +353,10 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
     return (
       <div 
         className="fixed inset-0 z-50 flex items-end justify-center bg-black/50"
-        style={{
-          paddingTop: 'env(safe-area-inset-top)',
-          paddingBottom: 'env(safe-area-inset-bottom)'
-        }}
       >
-        <div className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex items-center justify-center">
+        <div className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex items-center justify-center" style={{
+          paddingBottom: 'env(safe-area-inset-bottom)'
+        }}>
           <div className="text-lg text-black/50 dark:text-white/50">로딩 중...</div>
         </div>
       </div>
@@ -368,10 +366,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
   return (
     <div 
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/50"
-      style={{
-        paddingTop: 'env(safe-area-inset-top)',
-        paddingBottom: 'env(safe-area-inset-bottom)'
-      }}
     >
       <div
         ref={modalRef}
@@ -425,9 +419,10 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
         {/* 시간표 - 스크롤 가능 */}
         <div 
           ref={contentRef}
-          className="flex-1 overflow-y-auto px-4 pb-4"
+          className="flex-1 overflow-y-auto px-4"
           style={{
-            overscrollBehavior: 'contain'
+            overscrollBehavior: 'contain',
+            paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))'
           }}
         >
           {renderTimetable()}
