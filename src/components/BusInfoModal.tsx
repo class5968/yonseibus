@@ -22,6 +22,14 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
   const [loading, setLoading] = useState(true)
   const [isDarkMode, setIsDarkMode] = useState(false)
   const [nextBus, setNextBus] = useState<NextBusInfo>({ minutesUntil: null, time: null })
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    // 모달이 마운트되면 애니메이션 시작
+    requestAnimationFrame(() => {
+      setIsVisible(true)
+    })
+  }, [])
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
@@ -384,11 +392,19 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
   if (loading || !data) {
     return (
       <div 
-        className="fixed inset-0 z-50 flex items-end justify-center bg-black/50"
+        className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 transition-opacity duration-500"
+        style={{
+          opacity: isVisible ? 1 : 0
+        }}
       >
-        <div className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex items-center justify-center" style={{
-          paddingBottom: 'env(safe-area-inset-bottom)'
-        }}>
+        <div 
+          className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex items-center justify-center" 
+          style={{
+            paddingBottom: 'env(safe-area-inset-bottom)',
+            transform: `translateY(${isVisible ? '0' : '100%'})`,
+            transition: 'transform 0.3s ease-out'
+          }}
+        >
           <div className="text-lg text-black/50 dark:text-white/50">로딩 중...</div>
         </div>
       </div>
@@ -397,14 +413,17 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 transition-opacity duration-500"
+      style={{
+        opacity: isVisible ? 1 : 0
+      }}
     >
       <div
         ref={modalRef}
         className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex flex-col relative"
         style={{
-          transform: `translateY(${translateY}px)`,
-          transition: isDragging ? 'none' : 'transform 0.3s ease-out',
+          transform: `translateY(${isVisible ? translateY : '100%'}px)`,
+          transition: isDragging ? 'none' : 'transform 0.5s ease-out',
         }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
