@@ -105,9 +105,7 @@ function Home() {
   }, [])
 
   return (
-    <div className="min-h-screen flex flex-col justify-end items-center relative overflow-hidden" style={{
-      paddingTop: 'env(safe-area-inset-top)'
-    }}>
+    <div className="min-h-screen flex flex-col justify-end items-center relative overflow-hidden">
       {/* 배경 이미지 */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -127,9 +125,7 @@ function Home() {
       {/* 컨텐츠 */}
       <div className="relative z-10 w-full flex flex-col justify-end items-center min-h-screen">
         {/* 헤더 */}
-        <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4" style={{
-          paddingTop: 'max(1rem, env(safe-area-inset-top))'
-        }}>
+        <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">
               <img
@@ -145,7 +141,7 @@ function Home() {
         </div>
 
         {/* 개인정보처리방침 링크 */}
-        <div className="w-full max-w-[480px] h-10 flex items-center justify-center">
+        <div className="w-full max-w-[480px] h-10 flex items-center justify-center gap-4">
           <Link
             to="/privacy"
             className={`text-xs font-semibold transition-colors ${isPWA
@@ -156,14 +152,14 @@ function Home() {
             개인정보처리방침
           </Link>
           <span
-            onClick={() => setIsPWA(true)}
+            onClick={() => setIsPWA(!isPWA)}
             className={`text-xs font-semibold transition-colors ${isPWA
                 ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80'
                 : 'text-white/64 hover:text-white/80'
             }`}
 
           >
-            PWA 전환
+            PWA 모드 전환
           </span>
         </div>
 
@@ -172,7 +168,7 @@ function Home() {
           paddingTop: '0.75rem',
           paddingLeft: '0.75rem',
           paddingRight: '0.75rem',
-          paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))'
+          paddingBottom: '0.75rem'
         }}>
           <div className="flex flex-row gap-2">
             {/* 30번 버스 */}
