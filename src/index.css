@@ -7,6 +7,7 @@ body {
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
+    background-color: #000000;
 }
 
 /* iOS Safari 100vh 이슈 해결 */
@@ -34,22 +35,27 @@ body {
     -webkit-user-select: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    background-color: #f8f9fa;
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
 }
 
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #1a1a1a;
-    }
+/* 개인정보 처리방침 페이지에서는 스크롤 허용 (브라우저 전용) */
+@media not all and (display-mode: standalone) {
+  body.allow-scroll {
+      overflow: auto !important;
+      height: auto !important;
+      overscroll-behavior-y: auto !important;
+      background-color: #FFFFFF !important;
+      padding-top: 0 !important;
+  }
 }
 
-/* 개인정보 처리방침 페이지에서는 스크롤 허용 */
-body.allow-scroll {
-    overflow: auto !important;
-    height: auto !important;
-    overscroll-behavior-y: auto !important;
+@media not all and (display-mode: standalone) {
+  @media (prefers-color-scheme: dark) {
+      body.allow-scroll {
+          background-color: #121212 !important;
+      }
+  }
 }
 
 #root {
@@ -88,5 +94,19 @@ body.allow-scroll #root {
   
   .browser-only {
     display: block;
+  }
+
+  html,
+  body {
+    background-color: #FFFFFF;
+  }
+}
+
+@media not all and (display-mode: standalone) {
+  @media (prefers-color-scheme: dark) {
+    html,
+    body {
+      background-color: #121212;
+    }
   }
 }

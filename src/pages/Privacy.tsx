@@ -57,16 +57,12 @@ function Privacy() {
 
           <div>
             <h2 className="mb-2">3. 개인정보의 처리 및 보관 기간</h2>
-            <p className="mb-2">
-              서비스는 직접적으로 개인정보를 서버에 저장하지 않습니다.
-            </p>
+            <p className="mb-2">서비스는 직접적으로 개인정보를 서버에 저장하지 않습니다.</p>
             <p className="mb-2">
               구글 애널리틱스를 통해 수집된 데이터는 Google 서버에 저장되며,
               Google의 개인정보 처리방침에 따릅니다.
             </p>
-            <p>
-              서비스 자체에서 별도의 개인정보를 장기간 보관하지 않습니다.
-            </p>
+            <p>서비스 자체에서 별도의 개인정보를 장기간 보관하지 않습니다.</p>
           </div>
 
           <div>
@@ -83,9 +79,7 @@ function Privacy() {
 
           <div>
             <h2 className="mb-2">5. 이용자의 권리와 행사 방법</h2>
-            <p className="mb-2">
-              이용자는 언제든지 자신의 개인정보(쿠키 등) 수집을 거부할 수 있습니다.
-            </p>
+            <p className="mb-2">이용자는 언제든지 자신의 개인정보(쿠키 등) 수집을 거부할 수 있습니다.</p>
             <ul className="list-none space-y-1 ml-0 text-gray-600 dark:text-gray-300">
               <li>- 브라우저 설정을 통한 쿠키 차단</li>
               <li>- Google Analytics 차단 브라우저 부가 기능 설치</li>
@@ -99,9 +93,7 @@ function Privacy() {
               서비스는 직접 개인정보를 저장하지 않으며, 통계 분석 도구(Google Analytics)의
               안전 조치에 따릅니다.
             </p>
-            <p>
-              IP 익명화(Anonymize IP) 기능을 활성화하여 개인 식별 위험을 최소화할 수 있습니다.
-            </p>
+            <p>IP 익명화(Anonymize IP) 기능을 활성화하여 개인 식별 위험을 최소화할 수 있습니다.</p>
           </div>
 
           <div>

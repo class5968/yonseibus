@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { BusInfoModal } from '../components/BusInfoModal'
+import { PrivacyModal } from '../components/PrivacyModal'
 
 interface NextBusInfo {
   minutesUntil: number | null
@@ -12,6 +13,7 @@ function Home() {
   const [nextBus34, setNextBus34] = useState<NextBusInfo>({ minutesUntil: null, time: null })
   const [nextBus341, setNextBus341] = useState<NextBusInfo>({ minutesUntil: null, time: null })
   const [selectedBus, setSelectedBus] = useState<string | null>(null)
+  const [showPrivacy, setShowPrivacy] = useState(false)
   const [isPWA, setIsPWA] = useState(false)
   const [devMode, setDevMode] = useState(false)
   const [logoClickCount, setLogoClickCount] = useState(0)
@@ -198,12 +200,21 @@ function Home() {
 
         {/* 개인정보처리방침 링크 */}
         <div className="w-full max-w-[480px] h-10 flex items-center justify-center gap-4">
-          <Link
-            to="/privacy"
-            className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors"
-          >
-            개인정보처리방침
-          </Link>
+          {isPWA ? (
+            <button
+              onClick={() => setShowPrivacy(true)}
+              className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors"
+            >
+              개인정보처리방침
+            </button>
+          ) : (
+            <Link
+              to="/privacy"
+              className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors"
+            >
+              개인정보처리방침
+            </Link>
+          )}
           {devMode && (
             <>
               <button
@@ -368,6 +379,9 @@ function Home() {
           busNumber={selectedBus}
           onClose={() => setSelectedBus(null)}
         />
+      )}
+      {isPWA && showPrivacy && (
+        <PrivacyModal onClose={() => setShowPrivacy(false)} />
       )}
     </div>
   )
