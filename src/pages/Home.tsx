@@ -21,8 +21,8 @@ function Home() {
     setLogoClickCount(newCount)
     
     if (newCount >= 10) {
-      setDevMode(true)
-      alert('개발자 모드가 활성화되었습니다!')
+      setDevMode(!devMode)
+      alert('개발자 모드가 토글되었습니다!')
       setLogoClickCount(0)
     }
   }
