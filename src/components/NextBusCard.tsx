@@ -17,14 +17,12 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
       style={{
         paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))',
         background: gradientBg,
-        backdropFilter: 'blur(4px)',
-        WebkitBackdropFilter: 'blur(4px)',
         pointerEvents: 'none',
         ...(fixed && { maxWidth: '480px', margin: '0 auto' })
       }}
     >
       <div 
-        className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-4 backdrop-blur-[50px] shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)]"
+        className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-4 shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)]"
         style={{ pointerEvents: 'auto' }}
       >
         <div className="flex flex-col gap-0">
