@@ -466,6 +466,7 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
           minutesUntil={nextBus.minutesUntil}
           time={nextBus.time}
           isDarkMode={isDarkMode}
+          isPWA={true}
         />
       </div>
     </div>

@@ -4,9 +4,10 @@ interface NextBusCardProps {
   time: string | null
   fixed?: boolean
   isDarkMode?: boolean
+  isPWA?: boolean
 }
 
-export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDarkMode = false }: NextBusCardProps) {
+export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDarkMode = false, isPWA = false }: NextBusCardProps) {
   const gradientBg = isDarkMode
     ? 'linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, 0.64) 100%)'
     : 'linear-gradient(180deg, rgba(247, 247, 249, 0) 0%, rgba(247, 247, 249, 0.64) 100%)'
@@ -19,16 +20,18 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
         ...(fixed && { maxWidth: '480px', margin: '0 auto' })
       }}
     >
-      {/* 블러 배경 레이어 - 카드 뒤에만 */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: gradientBg,
-          backdropFilter: 'blur(2px)',
-          WebkitBackdropFilter: 'blur(2px)',
-          zIndex: 0
-        }}
-      />
+      {/* 블러 배경 레이어 - PWA 모드에서만 표시 */}
+      {isPWA && (
+        <div
+          className="absolute inset-0"
+          style={{
+            background: gradientBg,
+            backdropFilter: 'blur(4px)',
+            WebkitBackdropFilter: 'blur(4px)',
+            zIndex: 0
+          }}
+        />
+      )}
       
       {/* 카드 */}
       <div 

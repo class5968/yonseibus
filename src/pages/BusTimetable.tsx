@@ -436,6 +436,7 @@ function BusTimetable() {
           time={nextBus.time}
           fixed={true}
           isDarkMode={isDarkMode}
+          isPWA={isPWA}
         />
       )}
     </div>
