@@ -43,8 +43,14 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
         )}
         
         <div
-          className="bg-white dark:bg-[#2C2C2E] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-4 shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)] relative"
-          style={{ pointerEvents: 'auto', zIndex: 2 }}
+          className="border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-4 shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)] relative"
+          style={{ 
+            pointerEvents: 'auto', 
+            zIndex: 2,
+            backgroundColor: isDarkMode ? 'rgba(44, 44, 46, 0.64)' : 'rgba(255, 255, 255, 0.64)',
+            backdropFilter: 'blur(50px)',
+            WebkitBackdropFilter: 'blur(50px)'
+          }}
         >
           <div className="flex flex-col gap-0">
             <span className="text-xs font-semibold leading-[20px] text-black/50 dark:text-white/50">

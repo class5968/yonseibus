@@ -3,7 +3,7 @@
 html,
 body {
     width: 100%;
-    height: -webkit-fill-available;
+    min-height: 100vh;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
@@ -29,7 +29,6 @@ body {
 /* 기본 스크롤 차단 (홈 페이지용) */
 body {
     height: 100%;
-    min-height: -webkit-fill-available;
     overflow: hidden;
     overscroll-behavior-y: none;
     -webkit-user-select: none;

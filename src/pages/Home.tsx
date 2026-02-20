@@ -27,6 +27,37 @@ function Home() {
     }
   }
 
+  const handleResetPWA = async () => {
+    if (!confirm('PWA Service Worker를 초기화하고 새로고침하시겠습니까?')) {
+      return
+    }
+
+    try {
+      // 모든 서비스 워커 제거
+      if ('serviceWorker' in navigator && navigator.serviceWorker) {
+        const registrations = await navigator.serviceWorker.getRegistrations()
+        for (let registration of registrations) {
+          await registration.unregister()
+        }
+      }
+
+      // 모든 캐시 삭제
+      if ('caches' in window) {
+        const cacheNames = await caches.keys()
+        await Promise.all(cacheNames.map(name => caches.delete(name)))
+      }
+
+      // localStorage 초기화
+      localStorage.clear()
+
+      alert('PWA가 초기화되었습니다. 페이지를 새로고침합니다.')
+      window.location.reload()
+    } catch (error) {
+      console.error('PWA 초기화 중 오류:', error)
+      alert('PWA 초기화 중 오류가 발생했습니다.')
+    }
+  }
+
   // useEffect(() => {
   //   // Safe area 값 확인
   //   const safeAreaTop = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top') || 
@@ -130,10 +161,7 @@ function Home() {
   }, [])
 
   return (
-    <div className="flex flex-col justify-end items-center relative overflow-hidden" style={{
-      paddingTop: 'env(safe-area-inset-top)',
-      paddingBottom: 'env(safe-area-inset-bottom)'
-    }}>
+    <div className={`flex flex-col justify-end items-center relative overflow-hidden ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit min-h-screen'}`}>
       {/* 배경 이미지 */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -151,7 +179,7 @@ function Home() {
       />
 
       {/* 컨텐츠 */}
-      <div className={`relative z-10 w-full flex flex-col justify-end items-center ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit'}`}>
+      <div className={`relative z-10 w-full flex flex-col justify-end items-center ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit min-h-screen'}`}>
         {/* 헤더 */}
         <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
           <div className="flex items-center gap-2" onClick={handleLogoClick}>
@@ -177,12 +205,20 @@ function Home() {
             개인정보처리방침
           </Link>
           {devMode && (
-            <button
-              onClick={() => setIsPWA(!isPWA)}
-              className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors cursor-pointer"
-            >
-              PWA 모드 {isPWA ? 'OFF' : 'ON'}
-            </button>
+            <>
+              <button
+                onClick={() => setIsPWA(!isPWA)}
+                className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors cursor-pointer"
+              >
+                PWA 모드 {isPWA ? 'OFF' : 'ON'}
+              </button>
+              <button
+                onClick={handleResetPWA}
+                className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors cursor-pointer"
+              >
+                PWA 초기화
+              </button>
+            </>
           )}
         </div>
 

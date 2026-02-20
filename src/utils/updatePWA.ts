@@ -1,7 +1,7 @@
 const CURRENT_DEPLOYMENT_ID = import.meta.env.VITE_VERCEL_DEPLOYMENT_ID || import.meta.env.VITE_APP_VERSION || 'local';
 
 export async function updatePWA() {
-    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+    if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !navigator.serviceWorker) return;
 
     const savedDeploymentId = localStorage.getItem('last_deployment_id');
 
