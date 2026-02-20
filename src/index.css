@@ -8,6 +8,16 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* 스크롤바 숨기기 */
+* {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
 /* 기본 스크롤 차단 (홈 페이지용) */
 body {
     height: 100%;
