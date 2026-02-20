@@ -15,6 +15,18 @@ function Home() {
   const [isPWA, setIsPWA] = useState(false)
 
   useEffect(() => {
+    // Safe area 값 확인
+    const safeAreaTop = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top') || 
+                        getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-top)') ||
+                        '0px'
+    const safeAreaBottom = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-bottom') || 
+                           getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-bottom)') ||
+                           '0px'
+    console.log(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
+    alert(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
+  }, [])
+
+  useEffect(() => {
     // PWA 모드 감지
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches
     setIsPWA(isStandalone)

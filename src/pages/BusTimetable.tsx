@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useScrollable } from '../hooks/useScrollable'
+import { NextBusCard } from '../components/NextBusCard'
 
 interface TimetableData {
   busNumber: string
@@ -16,12 +17,21 @@ interface TimetableData {
   }
   notification: string
   lastUpdated: string
+  schedule?: {
+    weekday: string[]
+    weekend: string[]
+  }
   timetable: any
 }
 
 interface TimeRow {
   hour: string
   times: string[]
+}
+
+interface NextBusInfo {
+  minutesUntil: number | null
+  time: string | null
 }
 
 function BusTimetable() {
@@ -32,6 +42,7 @@ function BusTimetable() {
   const [error, setError] = useState<string | null>(null)
   const [isDarkMode, setIsDarkMode] = useState(false)
   const [isPWA, setIsPWA] = useState(false)
+  const [nextBus, setNextBus] = useState<NextBusInfo>({ minutesUntil: null, time: null })
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
@@ -39,11 +50,11 @@ function BusTimetable() {
 
     const handler = (e: MediaQueryListEvent) => setIsDarkMode(e.matches)
     mediaQuery.addEventListener('change', handler)
-    
+
     // PWA 모드 감지
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches
     setIsPWA(isStandalone)
-    
+
     return () => mediaQuery.removeEventListener('change', handler)
   }, [])
 
@@ -58,6 +69,29 @@ function BusTimetable() {
         const jsonData = await response.json()
         setData(jsonData)
         setError(null)
+
+        // 다음 버스 시간 계산
+        const now = new Date()
+        const isWeekend = now.getDay() === 0 || now.getDay() === 6
+        const schedule = isWeekend ? jsonData.schedule?.weekend : jsonData.schedule?.weekday
+
+        if (schedule) {
+          const currentMinutes = now.getHours() * 60 + now.getMinutes()
+
+          for (const timeStr of schedule) {
+            const cleanTime = timeStr.match(/\d{2}:\d{2}/)
+            if (!cleanTime) continue
+
+            const [hour, minute] = cleanTime[0].split(':').map(Number)
+            const busMinutes = hour * 60 + minute
+
+            if (busMinutes > currentMinutes) {
+              const minutesUntil = busMinutes - currentMinutes
+              setNextBus({ minutesUntil, time: cleanTime[0] })
+              break
+            }
+          }
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다')
       } finally {
@@ -67,6 +101,8 @@ function BusTimetable() {
 
     if (busNumber) {
       fetchTimetable()
+      const interval = setInterval(fetchTimetable, 60000) // 1분마다 업데이트
+      return () => clearInterval(interval)
     }
   }, [busNumber])
 
@@ -337,7 +373,7 @@ function BusTimetable() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#1A1A1A] flex flex-col">
+    <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#1A1A1A] flex flex-col relative">
       <div className="flex-1 flex flex-col items-center w-full max-w-[480px] mx-auto">
         {/* 헤더 */}
         <div className="w-full flex justify-between items-center p-[8px]">
@@ -364,20 +400,20 @@ function BusTimetable() {
           )}
           <div className="flex items-end gap-[16px] px-[8px] pt-[4px]">
             <div className="flex flex-col">
-              <img 
-                src={`/resources/images/subway_${isDarkMode ? 'white' : 'blue'}.svg`} 
-                alt="지하철" 
-                width="24" 
-                height="24" 
+              <img
+                src={`/resources/images/subway_${isDarkMode ? 'white' : 'blue'}.svg`}
+                alt="지하철"
+                width="24"
+                height="24"
               />
               <span className="text-xs font-semibold leading-[20px] text-black/50 dark:text-white/50">{data.travelTime.train}</span>
             </div>
             <div className="flex flex-col">
-              <img 
-                src={`/resources/images/bus_${isDarkMode ? 'white' : 'blue'}.svg`} 
-                alt="버스" 
-                width="24" 
-                height="24" 
+              <img
+                src={`/resources/images/bus_${isDarkMode ? 'white' : 'blue'}.svg`}
+                alt="버스"
+                width="24"
+                height="24"
               />
               <span className="text-xs font-semibold leading-[20px] text-black/50 dark:text-white/50">{data.travelTime.bus}</span>
             </div>
@@ -385,10 +421,22 @@ function BusTimetable() {
         </div>
 
         {/* 시간표 */}
-        <div className="w-full px-4 pb-4">
+        <div className="w-full px-4" style={{
+          paddingBottom: 'calc(140px + env(safe-area-inset-bottom))'
+        }}>
           {renderTimetable()}
         </div>
       </div>
+
+      {/* 다음 버스 정보 카드 - 하단 플로팅 */}
+      {data && (
+        <NextBusCard
+          busNumber={data.busNumber}
+          minutesUntil={nextBus.minutesUntil}
+          time={nextBus.time}
+          fixed={true}
+        />
+      )}
     </div>
   )
 }

@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import { NextBusCard } from './NextBusCard'
 
 interface BusInfoModalProps {
   busNumber: string
   onClose: () => void
+}
+
+interface NextBusInfo {
+  minutesUntil: number | null
+  time: string | null
 }
 
 export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
@@ -15,6 +21,7 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
   const [data, setData] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [isDarkMode, setIsDarkMode] = useState(false)
+  const [nextBus, setNextBus] = useState<NextBusInfo>({ minutesUntil: null, time: null })
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
@@ -35,6 +42,29 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
         }
         const jsonData = await response.json()
         setData(jsonData)
+        
+        // 다음 버스 시간 계산
+        const now = new Date()
+        const isWeekend = now.getDay() === 0 || now.getDay() === 6
+        const schedule = isWeekend ? jsonData.schedule?.weekend : jsonData.schedule?.weekday
+        
+        if (schedule) {
+          const currentMinutes = now.getHours() * 60 + now.getMinutes()
+          
+          for (const timeStr of schedule) {
+            const cleanTime = timeStr.match(/\d{2}:\d{2}/)
+            if (!cleanTime) continue
+            
+            const [hour, minute] = cleanTime[0].split(':').map(Number)
+            const busMinutes = hour * 60 + minute
+            
+            if (busMinutes > currentMinutes) {
+              const minutesUntil = busMinutes - currentMinutes
+              setNextBus({ minutesUntil, time: cleanTime[0] })
+              break
+            }
+          }
+        }
       } catch (err) {
         console.error(err)
       } finally {
@@ -44,6 +74,8 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
 
     if (busNumber) {
       fetchTimetable()
+      const interval = setInterval(fetchTimetable, 60000) // 1분마다 업데이트
+      return () => clearInterval(interval)
     }
   }, [busNumber])
 
@@ -369,7 +401,7 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex flex-col"
+        className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex flex-col relative"
         style={{
           transform: `translateY(${translateY}px)`,
           transition: isDragging ? 'none' : 'transform 0.3s ease-out',
@@ -422,11 +454,18 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
           className="flex-1 overflow-y-auto px-4"
           style={{
             overscrollBehavior: 'contain',
-            paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))'
+            paddingBottom: 'calc(140px + env(safe-area-inset-bottom))'
           }}
         >
           {renderTimetable()}
         </div>
+
+        {/* 다음 버스 정보 카드 - 하단 플로팅 */}
+        <NextBusCard 
+          busNumber={data.busNumber}
+          minutesUntil={nextBus.minutesUntil}
+          time={nextBus.time}
+        />
       </div>
     </div>
   )
