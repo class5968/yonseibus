@@ -13,18 +13,31 @@ function Home() {
   const [nextBus341, setNextBus341] = useState<NextBusInfo>({ minutesUntil: null, time: null })
   const [selectedBus, setSelectedBus] = useState<string | null>(null)
   const [isPWA, setIsPWA] = useState(false)
+  const [devMode, setDevMode] = useState(false)
+  const [logoClickCount, setLogoClickCount] = useState(0)
 
-  useEffect(() => {
-    // Safe area 값 확인
-    const safeAreaTop = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top') || 
-                        getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-top)') ||
-                        '0px'
-    const safeAreaBottom = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-bottom') || 
-                           getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-bottom)') ||
-                           '0px'
-    console.log(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
-    alert(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
-  }, [])
+  const handleLogoClick = () => {
+    const newCount = logoClickCount + 1
+    setLogoClickCount(newCount)
+    
+    if (newCount >= 10) {
+      setDevMode(true)
+      alert('개발자 모드가 활성화되었습니다!')
+      setLogoClickCount(0)
+    }
+  }
+
+  // useEffect(() => {
+  //   // Safe area 값 확인
+  //   const safeAreaTop = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top') || 
+  //                       getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-top)') ||
+  //                       '0px'
+  //   const safeAreaBottom = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-bottom') || 
+  //                          getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-bottom)') ||
+  //                          '0px'
+  //   console.log(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
+  //   alert(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
+  // }, [])
 
   useEffect(() => {
     // PWA 모드 감지
@@ -138,15 +151,15 @@ function Home() {
       <div className="relative z-10 w-full flex flex-col justify-end items-center min-h-screen">
         {/* 헤더 */}
         <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">
+          <div className="flex items-center gap-2" onClick={handleLogoClick}>
+            <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm cursor-pointer">
               <img
                 src="/resources/images/logo.png"
                 alt="logo"
                 className="w-full h-full object-cover"
               />
             </div>
-            <h1 className="text-xl font-semibold text-[#D1D1D6]">
+            <h1 className="text-xl font-semibold text-[#D1D1D6] cursor-pointer">
               YONSEIBUS
             </h1>
           </div>
@@ -156,23 +169,18 @@ function Home() {
         <div className="w-full max-w-[480px] h-10 flex items-center justify-center gap-4">
           <Link
             to="/privacy"
-            className={`text-xs font-semibold transition-colors ${isPWA
-                ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80'
-                : 'text-white/64 hover:text-white/80'
-              }`}
+            className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors"
           >
             개인정보처리방침
           </Link>
-          <span
-            onClick={() => setIsPWA(!isPWA)}
-            className={`text-xs font-semibold transition-colors ${isPWA
-                ? 'text-[#113972] dark:text-[#4A90E2] hover:opacity-80'
-                : 'text-white/64 hover:text-white/80'
-            }`}
-
-          >
-            PWA 모드 전환
-          </span>
+          {devMode && (
+            <button
+              onClick={() => setIsPWA(!isPWA)}
+              className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors cursor-pointer"
+            >
+              PWA 모드 {isPWA ? 'OFF' : 'ON'}
+            </button>
+          )}
         </div>
 
         {/* 버스 카드 리스트 */}
