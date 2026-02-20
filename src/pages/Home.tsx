@@ -130,7 +130,10 @@ function Home() {
   }, [])
 
   return (
-    <div className="min-h-screen flex flex-col justify-end items-center relative overflow-hidden">
+    <div className="flex flex-col justify-end items-center relative overflow-hidden" style={{
+      paddingTop: 'env(safe-area-inset-top)',
+      paddingBottom: 'env(safe-area-inset-bottom)'
+    }}>
       {/* 배경 이미지 */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -148,7 +151,7 @@ function Home() {
       />
 
       {/* 컨텐츠 */}
-      <div className="relative z-10 w-full flex flex-col justify-end items-center min-h-screen">
+      <div className="relative z-10 w-full flex flex-col justify-end items-center react-webkit">
         {/* 헤더 */}
         <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
           <div className="flex items-center gap-2" onClick={handleLogoClick}>
@@ -184,10 +187,10 @@ function Home() {
         </div>
 
         {/* 버스 카드 리스트 */}
-        <div className="w-full max-w-[480px] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] p-3" style={{
-          paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))'
-        }}>
-          <div className="flex flex-row gap-2">
+        <div className="w-full max-w-[480px] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] p-3 pb-0">
+          <div className="flex flex-row gap-2" style={{
+            paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))'
+          }}>
             {/* 30번 버스 */}
             {isPWA ? (
               <button
