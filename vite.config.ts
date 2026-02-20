@@ -20,6 +20,7 @@ export default defineConfig({
         short_name: '연세버스',
         description: '연세버스 v2',
         theme_color: '#000000',
+        background_color: '#000000',
         display: 'standalone',
         icons: [
           {
