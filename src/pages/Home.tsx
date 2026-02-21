@@ -223,7 +223,7 @@ function Home() {
                 PWA 초기화
               </button>
               <button
-                onClick={() => alert(`${String(getDeployID()).split('_')[0]}\n${String(import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA).split('-')[0]}`)}
+                onClick={() => alert(`${String(getDeployID()).split('_')[1]}\n${String(import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA).split('-')[0]}`)}
                 className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors cursor-pointer"
               >
                 버전 확인
