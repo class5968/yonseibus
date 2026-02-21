@@ -163,7 +163,7 @@ function Home() {
   }, [])
 
   return (
-    <div className={`flex flex-col justify-end items-center relative overflow-hidden ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit min-h-screen'}`}>
+    <div className={`flex flex-col justify-end items-center relative overflow-hidden ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit'}`}>
       {/* 배경 이미지 */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -181,7 +181,7 @@ function Home() {
       />
 
       {/* 컨텐츠 */}
-      <div className={`relative z-10 w-full flex flex-col justify-end items-center ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit min-h-screen'}`}>
+      <div className={`relative z-10 w-full flex flex-col justify-end items-center ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit'}`}>
         {/* 헤더 */}
         <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
           <div className="flex items-center gap-2" onClick={handleLogoClick}>

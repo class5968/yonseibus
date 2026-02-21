@@ -3,17 +3,20 @@
 html,
 body {
     width: 100%;
-    min-height: 100vh;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
     background-color: #000000;
 }
 
+body, #root, .react-webkit {
+  height: 100vh;
+}
+
 /* iOS Safari 100vh 이슈 해결 */
 @supports (-webkit-touch-callout: none) {
   body, #root, .react-webkit {
-    min-height: -webkit-fill-available;
+    height: -webkit-fill-available;
   }
 }
 
