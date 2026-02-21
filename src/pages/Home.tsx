@@ -268,10 +268,10 @@ function Home() {
                       원주 버스 30
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus30.time || '-'}
+                      {nextBus30.time || '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '없음'}
+                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : ''}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -287,10 +287,10 @@ function Home() {
                       원주 버스 30
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus30.time || '-'}
+                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '없음'}
+                      {nextBus30.time || '-'}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -312,10 +312,10 @@ function Home() {
                       원주 버스 34
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus34.time || '-'}
+                      {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '없음'}
+                      {nextBus34.time || '-'}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -331,10 +331,10 @@ function Home() {
                       원주 버스 34
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus34.time || '-'}
+                      {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '없음'}
+                      {nextBus34.time || '-'}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -356,10 +356,10 @@ function Home() {
                       원주 버스 34-1
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus341.time || '없음'}
+                      {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '-'}
+                      {nextBus341.time || '-'}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -375,10 +375,10 @@ function Home() {
                       원주 버스 34-1
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus341.time || '-'}
+                      {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '없음'}
+                      {nextBus341.time || '-'}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
