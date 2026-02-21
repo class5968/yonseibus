@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { BusInfoModal } from '../components/BusInfoModal'
 import { PrivacyModal } from '../components/PrivacyModal'
+import { getDeployID } from '../utils/updatePWA';
 
 interface NextBusInfo {
   minutesUntil: number | null
@@ -228,6 +229,11 @@ function Home() {
                 className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors cursor-pointer"
               >
                 PWA 초기화
+              </button>
+              <button
+                onClick={() => alert(getDeployID())}
+              >
+                버전 확인
               </button>
             </>
           )}
