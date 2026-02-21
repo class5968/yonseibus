@@ -36,7 +36,6 @@ function Home() {
     }
 
     try {
-      // 모든 서비스 워커 제거
       if ('serviceWorker' in navigator && navigator.serviceWorker) {
         const registrations = await navigator.serviceWorker.getRegistrations()
         for (let registration of registrations) {
@@ -44,13 +43,11 @@ function Home() {
         }
       }
 
-      // 모든 캐시 삭제
       if ('caches' in window) {
         const cacheNames = await caches.keys()
         await Promise.all(cacheNames.map(name => caches.delete(name)))
       }
 
-      // localStorage 초기화
       localStorage.clear()
 
       alert('PWA가 초기화되었습니다. 페이지를 새로고침합니다.')
@@ -61,7 +58,7 @@ function Home() {
     }
   }
 
-  useEffect(() => {
+  {/* useEffect(() => {
     // Safe area 값 확인
         const safeAreaTop = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top') || 'null'
         const safeAreaTopEnv = getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-top)') || 'null'
@@ -69,20 +66,17 @@ function Home() {
         const safeAreaBottomEnv = getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-bottom)') || 'null'
         console.log(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
         alert(`Safe Area Insets:\nTop: ${safeAreaTop}\nEnv Top: ${safeAreaTopEnv}\nBottom: ${safeAreaBottom}\nBottom Env: ${safeAreaBottomEnv}`)
-  }, [])
+  }, []) */}
 
   useEffect(() => {
-    // Home 페이지에서 스크롤 완전 차단
     const preventScroll = (e: TouchEvent) => {
       e.preventDefault()
     }
     document.addEventListener('touchmove', preventScroll, { passive: false })
 
-    // PWA 모드 감지
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches
     setIsPWA(isStandalone)
 
-    // PWA에서 왼쪽 모서리 스와이프로 인한 history.back 방지
     if (isStandalone) {
       let startX = 0
       let startY = 0
@@ -96,7 +90,6 @@ function Home() {
         const deltaX = e.touches[0].clientX - startX
         const deltaY = Math.abs(e.touches[0].clientY - startY)
 
-        // 왼쪽 모서리(30px 이내)에서 시작한 오른쪽 스와이프 방지
         if (startX < 30 && deltaX > 0 && deltaX > deltaY) {
           e.preventDefault()
         }
@@ -122,7 +115,6 @@ function Home() {
     const currentMinutes = now.getHours() * 60 + now.getMinutes()
 
     for (const timeStr of schedule) {
-      // "08:15(상)" 같은 형식에서 시간만 추출
       const cleanTime = timeStr.match(/\d{2}:\d{2}/)
       if (!cleanTime) continue
 
@@ -144,19 +136,16 @@ function Home() {
         const now = new Date()
         const isWeekend = now.getDay() === 0 || now.getDay() === 6
 
-        // 30번 버스
         const res30 = await fetch('/resources/timetables/30.json')
         const data30 = await res30.json()
         const schedule30 = isWeekend ? data30.schedule.weekend : data30.schedule.weekday
         setNextBus30(calculateNextBus(schedule30))
 
-        // 34번 버스
         const res34 = await fetch('/resources/timetables/34.json')
         const data34 = await res34.json()
         const schedule34 = isWeekend ? data34.schedule.weekend : data34.schedule.weekday
         setNextBus34(calculateNextBus(schedule34))
 
-        // 34-1번 버스
         const res341 = await fetch('/resources/timetables/34-1.json')
         const data341 = await res341.json()
         const schedule341 = isWeekend ? data341.schedule.weekend : data341.schedule.weekday
@@ -167,14 +156,13 @@ function Home() {
     }
 
     updateBusTimes()
-    const interval = setInterval(updateBusTimes, 60000) // 1분마다 업데이트
+    const interval = setInterval(updateBusTimes, 60000)
 
     return () => clearInterval(interval)
   }, [])
 
   return (
     <div className={`flex flex-col justify-end items-center relative overflow-hidden ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit'}`}>
-      {/* 배경 이미지 */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
@@ -182,7 +170,6 @@ function Home() {
         }}
       />
 
-      {/* 어두운 그라데이션 오버레이 */}
       <div
         className="absolute inset-0"
         style={{
@@ -190,9 +177,7 @@ function Home() {
         }}
       />
 
-      {/* 컨텐츠 */}
       <div className={`relative z-10 w-full flex flex-col justify-end items-center ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit'}`}>
-        {/* 헤더 */}
         <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
           <div className="flex items-center gap-2" onClick={handleLogoClick}>
             <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm cursor-pointer">
@@ -208,7 +193,6 @@ function Home() {
           </div>
         </div>
 
-        {/* 개인정보처리방침 링크 */}
         <div className="w-full max-w-[480px] h-10 flex items-center justify-center gap-4">
           {isPWA ? (
             <button
@@ -249,12 +233,10 @@ function Home() {
           )}
         </div>
 
-        {/* 버스 카드 리스트 */}
         <div className="w-full max-w-[480px] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] p-3 pb-0">
           <div className="flex flex-row gap-2" style={{
             paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))'
           }}>
-            {/* 30번 버스 */}
             {isPWA ? (
               <button
                 onClick={() => setSelectedBus('30')}
@@ -298,7 +280,6 @@ function Home() {
               </Link>
             )}
 
-            {/* 34번 버스 */}
             {isPWA ? (
               <button
                 onClick={() => setSelectedBus('34')}
@@ -342,7 +323,6 @@ function Home() {
               </Link>
             )}
 
-            {/* 34-1번 버스 */}
             {isPWA ? (
               <button
                 onClick={() => setSelectedBus('34-1')}
@@ -389,7 +369,6 @@ function Home() {
         </div>
       </div>
 
-      {/* PWA 모달 */}
       {isPWA && selectedBus && (
         <BusInfoModal
           busNumber={selectedBus}
