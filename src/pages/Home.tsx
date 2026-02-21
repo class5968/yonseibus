@@ -74,6 +74,12 @@ function Home() {
   // }, [])
 
   useEffect(() => {
+    // Home 페이지에서 스크롤 완전 차단
+    const preventScroll = (e: TouchEvent) => {
+      e.preventDefault()
+    }
+    document.addEventListener('touchmove', preventScroll, { passive: false })
+
     // PWA 모드 감지
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches
     setIsPWA(isStandalone)
@@ -104,7 +110,12 @@ function Home() {
       return () => {
         document.removeEventListener('touchstart', handleTouchStart)
         document.removeEventListener('touchmove', handleTouchMove)
+        document.removeEventListener('touchmove', preventScroll)
       }
+    }
+
+    return () => {
+      document.removeEventListener('touchmove', preventScroll)
     }
   }, [])
 
