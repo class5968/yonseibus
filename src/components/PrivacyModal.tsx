@@ -62,7 +62,7 @@ export function PrivacyModal({ onClose }: PrivacyModalProps) {
   }, [onClose])
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 transition-opacity duration-300"
       style={{ opacity: isVisible ? 1 : 0 }}
     >
@@ -88,12 +88,12 @@ export function PrivacyModal({ onClose }: PrivacyModalProps) {
             <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">
               <img src="/resources/images/logo.png" alt="logo" className="w-full h-full object-cover" />
             </div>
-            <h1 className="text-xl font-semibold text-black dark:text-white">개인정보 처리방침</h1>
+            <h1 className="text-[20px] font-semibold leading-[1.19] text-[#113972] dark:text-white">개인정보 처리방침</h1>
           </div>
         </div>
 
         {/* 컨텐츠 */}
-        <div 
+        <div
           ref={contentRef}
           className="flex-1 overflow-y-auto px-4 pb-8"
           style={{
@@ -110,7 +110,7 @@ export function PrivacyModal({ onClose }: PrivacyModalProps) {
 
 function PrivacyContent() {
   return (
-    <div className="text-sm font-semibold leading-[1.19] space-y-4 text-black dark:text-white">
+    <div className="text-[14px] font-semibold leading-[1.19] space-y-4 text-black dark:text-white">
       <p>
         ㅇㅅㅂㅅ(연세버스, 이하 "서비스")는 「개인정보 보호법」 등 관련 법령을 준수하며,
         이용자의 개인정보를 보호하기 위하여 다음과 같이 개인정보 처리방침을 수립·공개합니다.

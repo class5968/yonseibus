@@ -5,9 +5,9 @@ function Privacy() {
   useScrollable()
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#121212] text-black dark:text-white">
+    <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#121212] text-black dark:text-white">
       {/* Header */}
-      <div className="sticky top-0 bg-[#FFFFFF] dark:bg-[#121212] z-10">
+      <div className="sticky top-0 bg-[#F7F7F9] dark:bg-[#121212] z-10">
         <div className="flex items-center justify-between px-2 py-2">
           <Link to="/" className="flex items-center gap-2 px-2 py-2">
             <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">
@@ -17,14 +17,14 @@ function Privacy() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <h1 className="text-xl font-semibold text-black dark:text-white">개인정보 처리방침</h1>
+            <h1 className="text-[20px] font-semibold leading-[1.19] text-[#113972] dark:text-white">개인정보 처리방침</h1>
           </Link>
         </div>
       </div>
 
       {/* Content */}
       <div className="scroll-content px-4 py-4">
-        <div className="text-sm font-semibold leading-[1.19] space-y-4 text-black dark:text-white">
+        <div className="text-[14px] font-semibold leading-[1.19] space-y-4 text-black dark:text-white">
           <p>
             ㅇㅅㅂㅅ(연세버스, 이하 "서비스")는 「개인정보 보호법」 등 관련 법령을 준수하며,
             이용자의 개인정보를 보호하기 위하여 다음과 같이 개인정보 처리방침을 수립·공개합니다.
@@ -38,7 +38,7 @@ function Privacy() {
             <p className="mb-2">
               다만, 서비스 이용 과정에서 서비스 개선 및 통계 분석을 위해 아래와 같은 정보가 자동 생성되어 수집될 수 있습니다.
             </p>
-            <ul className="list-none space-y-1 ml-0 text-gray-600 dark:text-gray-300">
+            <ul className="list-none space-y-1 ml-0">
               <li>- 기기 정보 (OS, 브라우저 종류, 화면 크기 등)</li>
               <li>- 서비스 이용 기록 (접속 시간, 방문 페이지, 클릭 로그 등)</li>
               <li>- 접속 국가 및 도시 정보 (IP 주소를 기반으로 하며, IP 자체는 익명화 처리됨)</li>
@@ -70,7 +70,7 @@ function Privacy() {
             <p className="mb-2">
               서비스는 이용자의 서비스 이용 행태를 분석하여 품질을 개선하기 위해 Google Analytics를 사용합니다.
             </p>
-            <ul className="list-none space-y-1 ml-0 text-gray-600 dark:text-gray-300">
+            <ul className="list-none space-y-1 ml-0">
               <li>- 서비스 분석 주체: Google LLC</li>
               <li>- 분석 내용: 방문 횟수, 머문 시간, 페이지 뷰 등 행태 정보</li>
               <li>- 기술적 조치: IP 익명화 기능을 적용하여 개인 식별을 방지하고 있습니다.</li>
@@ -80,7 +80,7 @@ function Privacy() {
           <div>
             <h2 className="mb-2">5. 이용자의 권리와 행사 방법</h2>
             <p className="mb-2">이용자는 언제든지 자신의 개인정보(쿠키 등) 수집을 거부할 수 있습니다.</p>
-            <ul className="list-none space-y-1 ml-0 text-gray-600 dark:text-gray-300">
+            <ul className="list-none space-y-1 ml-0">
               <li>- 브라우저 설정을 통한 쿠키 차단</li>
               <li>- Google Analytics 차단 브라우저 부가 기능 설치</li>
               <li>- 개인정보 관련 문의는 하단의 보호책임자 이메일로 연락 주시기 바랍니다.</li>
