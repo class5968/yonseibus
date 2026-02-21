@@ -268,10 +268,10 @@ function Home() {
                       원주 버스 30
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus30.time || '종료'}
+                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : ''}
+                      {nextBus30.time || '-'}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -287,10 +287,10 @@ function Home() {
                       원주 버스 30
                     </span>
                     <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-                      {nextBus30.time || '종료'}
+                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '-'}
+                      {nextBus30.time || '-'}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
