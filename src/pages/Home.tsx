@@ -267,7 +267,7 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 30
                     </span>
-                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white">
                       {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
@@ -286,7 +286,7 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 30
                     </span>
-                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white">
                       {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
@@ -311,7 +311,7 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 34
                     </span>
-                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white">
                       {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
@@ -330,7 +330,7 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 34
                     </span>
-                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white">
                       {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
@@ -355,7 +355,7 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
                       원주 버스 34-1
                     </span>
-                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white">
                       {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
@@ -374,7 +374,7 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
                       원주 버스 34-1
                     </span>
-                    <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white">
                       {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
