@@ -14,6 +14,13 @@ body, #root, .react-webkit {
   height: 100vh;
 }
 
+/* -webkit-fill-available 미지원 시 dvh fallback */
+@supports not (-webkit-fill-available: 100%) {
+  body, #root, .react-webkit {
+    height: 100dvh;
+  }
+}
+
 /* iOS Safari 100vh 이슈 해결 */
 @supports (-webkit-touch-callout: none) {
   body, #root, .react-webkit {
