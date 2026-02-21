@@ -12,8 +12,9 @@ export async function updatePWA() {
     if (CURRENT_DEPLOYMENT_ID && savedDeploymentId !== CURRENT_DEPLOYMENT_ID) {
         console.log('새 버전이 감지되었습니다. 업데이트를 진행합니다...');
 
-        // 업데이트 알림
-        alert('새로운 버전이 있습니다.\n자동으로 업데이트를 진행합니다.');
+        if (savedDeploymentId) {
+            alert('새로운 버전이 있습니다.\n자동으로 업데이트를 진행합니다.');
+        }
 
         try {
             const registrations = await navigator.serviceWorker.getRegistrations();
