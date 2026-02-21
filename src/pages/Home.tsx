@@ -231,7 +231,7 @@ function Home() {
                 PWA 초기화
               </button>
               <button
-                onClick={() => alert(getDeployID())}
+                onClick={() => alert(`${getDeployID}\n${process.env.VERCEL_GIT_COMMIT_SHA}`)}
               >
                 버전 확인
               </button>
