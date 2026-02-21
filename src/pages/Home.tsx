@@ -23,7 +23,7 @@ function Home() {
     const newCount = logoClickCount + 1
     setLogoClickCount(newCount)
     
-    if (newCount >= 10) {
+    if (newCount >= 3) {
       setDevMode(!devMode)
       alert('개발자 모드가 토글되었습니다!')
       setLogoClickCount(0)
