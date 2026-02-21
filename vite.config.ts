@@ -6,7 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   define: {
-    // Vercel 환경 변수를 Vite 환경 변수로 전달
     'import.meta.env.VITE_VERCEL_DEPLOYMENT_ID': JSON.stringify(process.env.VERCEL_DEPLOYMENT_ID || process.env.VITE_APP_VERSION || 'local')
   },
   plugins: [

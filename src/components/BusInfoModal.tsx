@@ -25,7 +25,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    // 모달이 마운트되면 애니메이션 시작
     requestAnimationFrame(() => {
       setIsVisible(true)
     })
@@ -51,7 +50,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
         const jsonData = await response.json()
         setData(jsonData)
         
-        // 다음 버스 시간 계산
         const now = new Date()
         const isWeekend = now.getDay() === 0 || now.getDay() === 6
         const schedule = isWeekend ? jsonData.schedule?.weekend : jsonData.schedule?.weekday
@@ -82,16 +80,15 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
 
     if (busNumber) {
       fetchTimetable()
-      const interval = setInterval(fetchTimetable, 60000) // 1분마다 업데이트
+      const interval = setInterval(fetchTimetable, 60000)
       return () => clearInterval(interval)
     }
   }, [busNumber])
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    // 스크롤 가능한 컨텐츠 영역에서 시작한 경우 드래그 무시
     if (contentRef.current && contentRef.current.contains(e.target as Node)) {
       const scrollTop = contentRef.current.scrollTop
-      if (scrollTop > 0) return // 이미 스크롤된 상태면 드래그 무시
+      if (scrollTop > 0) return 
     }
 
     setIsDragging(true)
@@ -106,12 +103,10 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
     const deltaY = touch.clientY - startY
     const deltaX = Math.abs(touch.clientX - startX)
     
-    // 수평 스와이프가 수직 스와이프보다 크면 무시
     if (deltaX > Math.abs(deltaY)) {
       return
     }
     
-    // 아래로만 드래그 가능
     if (deltaY > 0) {
       setTranslateY(deltaY)
       e.preventDefault()
@@ -123,7 +118,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
     
     setIsDragging(false)
     
-    // 150px 이상 드래그하면 닫기
     if (translateY > 150) {
       onClose()
     } else {
@@ -135,7 +129,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
     if (!data) return null
     const timetable = data.timetable
 
-    // 30번 버스
     if (busNumber === '30') {
       const stations = ['yonseiUniv', 'jangyangri']
       const stationNames = ['연세대발', '장양리발']
@@ -212,7 +205,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
       )
     }
 
-    // 34번 버스
     if (busNumber === '34') {
       const weekdayData = timetable.weekday
       const stations = ['yonseiUniv', 'jangyangri']
@@ -290,7 +282,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
       )
     }
 
-    // 34-1번 버스
     if (busNumber === '34-1') {
       const weekdayData = timetable.weekday
       const stations = ['hoechon', 'studentHall', 'jangyangri']
@@ -377,7 +368,6 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
     return null
   }
 
-  // 모달 외부 클릭 시 닫기
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(e.target as Node)) {

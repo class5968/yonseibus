@@ -22,7 +22,7 @@ function Home() {
   const handleLogoClick = () => {
     const newCount = logoClickCount + 1
     setLogoClickCount(newCount)
-    
+
     if (newCount >= 3) {
       setDevMode(!devMode)
       alert('개발자 모드가 토글되었습니다!')
@@ -59,13 +59,12 @@ function Home() {
   }
 
   {/* useEffect(() => {
-    // Safe area 값 확인
-        const safeAreaTop = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top') || 'null'
-        const safeAreaTopEnv = getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-top)') || 'null'
-        const safeAreaBottom = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-bottom') || 'null'
-        const safeAreaBottomEnv = getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-bottom)') || 'null'
-        console.log(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
-        alert(`Safe Area Insets:\nTop: ${safeAreaTop}\nEnv Top: ${safeAreaTopEnv}\nBottom: ${safeAreaBottom}\nBottom Env: ${safeAreaBottomEnv}`)
+    const safeAreaTop = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top') || 'null'
+    const safeAreaTopEnv = getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-top)') || 'null'
+    const safeAreaBottom = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-bottom') || 'null'
+    const safeAreaBottomEnv = getComputedStyle(document.documentElement).getPropertyValue('env(safe-area-inset-bottom)') || 'null'
+    console.log(`Safe Area Insets:\nTop: ${safeAreaTop}\nBottom: ${safeAreaBottom}`)
+    alert(`Safe Area Insets:\nTop: ${safeAreaTop}\nEnv Top: ${safeAreaTopEnv}\nBottom: ${safeAreaBottom}\nBottom Env: ${safeAreaBottomEnv}`)
   }, []) */}
 
   useEffect(() => {

@@ -51,7 +51,6 @@ function BusTimetable() {
     const handler = (e: MediaQueryListEvent) => setIsDarkMode(e.matches)
     mediaQuery.addEventListener('change', handler)
 
-    // PWA 모드 감지
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches
     setIsPWA(isStandalone)
 
@@ -70,7 +69,6 @@ function BusTimetable() {
         setData(jsonData)
         setError(null)
 
-        // 다음 버스 시간 계산
         const now = new Date()
         const isWeekend = now.getDay() === 0 || now.getDay() === 6
         const schedule = isWeekend ? jsonData.schedule?.weekend : jsonData.schedule?.weekday
@@ -101,7 +99,7 @@ function BusTimetable() {
 
     if (busNumber) {
       fetchTimetable()
-      const interval = setInterval(fetchTimetable, 60000) // 1분마다 업데이트
+      const interval = setInterval(fetchTimetable, 60000)
       return () => clearInterval(interval)
     }
   }, [busNumber])
@@ -130,7 +128,6 @@ function BusTimetable() {
   const renderTimetable = () => {
     const timetable = data.timetable
 
-    // 30번 버스 (연세대, 장양리)
     if (busNumber === '30') {
       const stations = ['yonseiUniv', 'jangyangri']
       const stationNames = ['연세대발', '장양리발']
@@ -207,7 +204,6 @@ function BusTimetable() {
       )
     }
 
-    // 34번 버스 (연세대, 장양리 - 평일/주말 구분)
     if (busNumber === '34') {
       const weekdayData = timetable.weekday
       const stations = ['yonseiUniv', 'jangyangri']
@@ -285,7 +281,6 @@ function BusTimetable() {
       )
     }
 
-    // 34-1번 버스 (회촌, 학생회관, 장양리)
     if (busNumber === '34-1') {
       const weekdayData = timetable.weekday
       const stations = ['hoechon', 'studentHall', 'jangyangri']
