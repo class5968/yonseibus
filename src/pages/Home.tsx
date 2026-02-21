@@ -231,7 +231,7 @@ function Home() {
                 PWA 초기화
               </button>
               <button
-                onClick={() => alert(`${getDeployID}\n${process.env.VERCEL_GIT_COMMIT_SHA}`)}
+                onClick={() => alert(`${getDeployID()}\n${import.meta.env.VERCEL_GIT_COMMIT_SHA}`)}
                 className="text-xs font-semibold text-white/64 hover:text-white/80 transition-colors cursor-pointer"
               >
                 버전 확인
