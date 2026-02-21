@@ -262,7 +262,7 @@ function Home() {
                 onClick={() => setSelectedBus('30')}
                 className="flex-1 text-left"
               >
-                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pb-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
                   <div className="flex flex-col flex-1 gap-0 text-left">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 30
@@ -281,7 +281,7 @@ function Home() {
               </button>
             ) : (
               <Link to="/bus/30" className="flex-1">
-                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pb-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
                   <div className="flex flex-col flex-1 gap-0">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 30
@@ -306,7 +306,7 @@ function Home() {
                 onClick={() => setSelectedBus('34')}
                 className="flex-1 text-left"
               >
-                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pb-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
                   <div className="flex flex-col flex-1 gap-0 text-left">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 34
@@ -325,7 +325,7 @@ function Home() {
               </button>
             ) : (
               <Link to="/bus/34" className="flex-1">
-                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pb-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
                   <div className="flex flex-col flex-1 gap-0">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 34
@@ -350,7 +350,7 @@ function Home() {
                 onClick={() => setSelectedBus('34-1')}
                 className="flex-1 text-left"
               >
-                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pb-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] active:bg-white/80 dark:active:bg-[rgba(28,28,30,0.8)] transition-colors" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
                   <div className="flex flex-col flex-1 gap-0 text-left">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
                       원주 버스 34-1
@@ -369,7 +369,7 @@ function Home() {
               </button>
             ) : (
               <Link to="/bus/34-1" className="flex-1">
-                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pb-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors">
+                <div className="flex flex-row items-center justify-end bg-white/64 dark:bg-[rgba(28,28,30,0.64)] border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pr-1 backdrop-blur-[16px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.12)] hover:bg-white/80 dark:hover:bg-[rgba(28,28,30,0.8)] transition-colors" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
                   <div className="flex flex-col flex-1 gap-0">
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
                       원주 버스 34-1
