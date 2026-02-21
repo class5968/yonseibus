@@ -9,12 +9,13 @@ export async function updatePWA() {
 
     const savedDeploymentId = localStorage.getItem('last_deployment_id');
 
-    if (CURRENT_DEPLOYMENT_ID && savedDeploymentId !== CURRENT_DEPLOYMENT_ID) {
+    if (!savedDeploymentId) {
+        alert('YonseiBus V2\n다음 실행시 업데이트를 자동으로 확인합니다.');
+        localStorage.setItem('last_deployment_id', CURRENT_DEPLOYMENT_ID);
+        window.location.reload();
+    } else if (CURRENT_DEPLOYMENT_ID && savedDeploymentId !== CURRENT_DEPLOYMENT_ID) {
         console.log('새 버전이 감지되었습니다. 업데이트를 진행합니다...');
-
-        if (savedDeploymentId) {
-            alert('새로운 버전이 있습니다.\n자동으로 업데이트를 진행합니다.');
-        }
+        alert('새로운 버전이 있습니다.\n자동으로 업데이트를 진행합니다.');
 
         try {
             const registrations = await navigator.serviceWorker.getRegistrations();
@@ -35,8 +36,5 @@ export async function updatePWA() {
             console.error('PWA 업데이트 중 오류 발생:', error);
             alert('업데이트 중 오류가 발생했습니다.\n페이지를 새로고침해주세요.');
         }
-    } else if (!savedDeploymentId) {
-        // 첫 방문 시 현재 배포 ID 저장
-        localStorage.setItem('last_deployment_id', CURRENT_DEPLOYMENT_ID);
     }
 }
