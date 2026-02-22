@@ -54,7 +54,7 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
             <span className="text-xs font-semibold leading-[20px] text-black/50 dark:text-white/50">
               원주 버스 {busNumber}
             </span>
-            <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
+            <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white">
               {minutesUntil !== null ? `${minutesUntil}분 후` : '종료'}
             </span>
             <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
