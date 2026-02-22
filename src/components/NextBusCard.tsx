@@ -20,7 +20,6 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
         ...(fixed && { maxWidth: '480px', margin: '0 auto' })
       }}
     >
-      {/* 카드 */}
       <div 
         className="relative p-3"
         style={{
@@ -28,7 +27,6 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
           zIndex: 1
         }}
       >
-        {/* 블러 배경 레이어 - PWA 모드에서만 표시, 카드 뒤에만 */}
         {isPWA && (
           <div
             className="absolute left-0 right-0 bottom-0"
@@ -57,7 +55,7 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
               원주 버스 {busNumber}
             </span>
             <span className="text-2xl font-semibold leading-[30px] text-[#113972] dark:text-white">
-              {minutesUntil !== null ? `${minutesUntil}분 후` : '-'}
+              {minutesUntil !== null ? `${minutesUntil}분 후` : '종료'}
             </span>
             <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
               {time || '-'}

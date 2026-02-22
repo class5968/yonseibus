@@ -82,6 +82,13 @@ function Home() {
     setIsPWA(isStandalone)
 
     if (isStandalone) {
+      // 히스토리 뒤로가기 방지
+      window.history.pushState(null, '', window.location.href)
+      const handlePopState = () => {
+        window.history.pushState(null, '', window.location.href)
+      }
+      window.addEventListener('popstate', handlePopState)
+
       let startX = 0
       let startY = 0
 
@@ -103,6 +110,7 @@ function Home() {
       document.addEventListener('touchmove', handleTouchMove, { passive: false })
 
       return () => {
+        window.removeEventListener('popstate', handlePopState)
         document.removeEventListener('touchstart', handleTouchStart)
         document.removeEventListener('touchmove', handleTouchMove)
         document.removeEventListener('touchmove', preventScroll)
