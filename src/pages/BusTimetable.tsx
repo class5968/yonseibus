@@ -106,7 +106,7 @@ function BusTimetable() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#1A1A1A] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#121212] flex items-center justify-center">
         <div className="text-lg text-black/50 dark:text-white/50">로딩 중...</div>
       </div>
     )
@@ -114,7 +114,7 @@ function BusTimetable() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#1A1A1A] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#121212] flex items-center justify-center">
         <div className="text-center">
           <div className="text-lg text-red-600 dark:text-red-400 mb-4">{error || '데이터를 불러올 수 없습니다'}</div>
           <Link to="/" className="text-[#113972] dark:text-[#4A90E2] hover:underline">
@@ -368,7 +368,7 @@ function BusTimetable() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#1A1A1A] flex flex-col relative">
+    <div className="min-h-screen bg-[#F7F7F9] dark:bg-[#121212] flex flex-col relative">
       <div className="flex-1 flex flex-col items-center w-full max-w-[480px] mx-auto">
         {/* 헤더 */}
         <div className="w-full flex justify-between items-center p-[8px]">

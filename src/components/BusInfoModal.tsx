@@ -388,7 +388,7 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
         }}
       >
         <div 
-          className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex items-center justify-center" 
+          className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] flex items-center justify-center" 
           style={{
             paddingBottom: 'env(safe-area-inset-bottom)',
             transform: `translateY(${isVisible ? '0' : '100%'})`,
@@ -410,7 +410,7 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#1A1A1A] rounded-t-[20px] flex flex-col relative"
+        className="w-full max-w-[480px] h-[90vh] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] flex flex-col relative"
         style={{
           transform: `translateY(${isVisible ? translateY : '100%'}px)`,
           transition: isDragging ? 'none' : 'transform 0.5s ease-out',
@@ -460,7 +460,7 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
         {/* 시간표 - 스크롤 가능 */}
         <div 
           ref={contentRef}
-          className="flex-1 overflow-y-auto px-4"
+          className="flex-1 overflow-y-auto px-4 modal-scrollable"
           style={{
             overscrollBehavior: 'contain',
             paddingBottom: 'calc(140px + env(safe-area-inset-bottom))'

@@ -95,7 +95,7 @@ export function PrivacyModal({ onClose }: PrivacyModalProps) {
         {/* 컨텐츠 */}
         <div
           ref={contentRef}
-          className="flex-1 overflow-y-auto px-4 pb-8"
+          className="flex-1 overflow-y-auto px-4 pb-8 modal-scrollable"
           style={{
             overscrollBehavior: 'contain',
             paddingBottom: 'calc(32px + env(safe-area-inset-bottom))'

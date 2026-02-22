@@ -9,7 +9,7 @@ interface NextBusCardProps {
 
 export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDarkMode = false, isPWA = false }: NextBusCardProps) {
   const gradientBg = isDarkMode
-    ? 'linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, 0.64) 100%)'
+    ? 'linear-gradient(180deg, rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 0.64) 100%)'
     : 'linear-gradient(180deg, rgba(247, 247, 249, 0) 0%, rgba(247, 247, 249, 0.64) 100%)'
 
   return (
@@ -47,7 +47,7 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
           style={{ 
             pointerEvents: 'auto', 
             zIndex: 2,
-            backgroundColor: isDarkMode ? 'rgba(44, 44, 46, 0.64)' : 'rgba(255, 255, 255, 0.64)',
+            backgroundColor: isDarkMode ? 'rgba(28, 28, 30, 0.64)' : 'rgba(255, 255, 255, 0.64)',
             backdropFilter: 'blur(50px)',
             WebkitBackdropFilter: 'blur(50px)'
           }}

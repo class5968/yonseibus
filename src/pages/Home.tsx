@@ -69,6 +69,11 @@ function Home() {
 
   useEffect(() => {
     const preventScroll = (e: TouchEvent) => {
+      // 모달이 열려있을 때는 모달 내부 스크롤 허용
+      const modal = document.querySelector('.modal-scrollable')
+      if (modal && modal.contains(e.target as Node)) {
+        return
+      }
       e.preventDefault()
     }
     document.addEventListener('touchmove', preventScroll, { passive: false })
