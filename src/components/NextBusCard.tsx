@@ -41,7 +41,7 @@ export function NextBusCard({ busNumber, minutesUntil, time, fixed = false, isDa
         )}
         
         <div
-          className="border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg p-4 shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)] relative"
+          className="border border-[#D1D1D6] dark:border-[#3A3A3C] rounded-lg pt-3 pl-3 pb-3 pr-1 shadow-[0px_2px_8px_0px_rgba(0,0,0,0.12)] relative"
           style={{ 
             pointerEvents: 'auto', 
             zIndex: 2,
