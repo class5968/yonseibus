@@ -249,7 +249,7 @@ function Home() {
           paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))'
         }}>
           <div className="flex flex-row gap-2" style={{
-            paddingBottom: 'calc(env(safe-area-inset-bottom))'
+            // paddingBottom: 'calc(env(safe-area-inset-bottom))'
           }}>
             {isPWA ? (
               <button
