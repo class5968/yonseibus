@@ -9,6 +9,28 @@ interface NextBusInfo {
   time: string | null
 }
 
+function formatTime(totalMinutes: number): string {
+  const parts: string[] = [];
+
+  let minutes = Math.floor(totalMinutes);
+  const days = Math.floor(minutes / 1440)
+  if (days > 0) {
+    parts.push(`${days}일`)
+    minutes %= 1440;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  if (hours > 0) {
+    parts.push(`${hours}시간`);
+    minutes %= 60;
+  }
+
+  if (minutes > 0) {
+    parts.push(`${minutes}분`)
+  }
+  return parts.length > 0 ? parts.join(" ") : "0분";
+}
+
 function Home() {
   const [nextBus30, setNextBus30] = useState<NextBusInfo>({ minutesUntil: null, time: null })
   const [nextBus34, setNextBus34] = useState<NextBusInfo>({ minutesUntil: null, time: null })
@@ -245,7 +267,7 @@ function Home() {
           )}
         </div>
 
-        <div className="w-full max-w-[480px] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] p-3 pb-0" style={{ 
+        <div className="w-full max-w-[480px] bg-[#F7F7F9] dark:bg-[#121212] rounded-t-[20px] p-3 pb-0" style={{
           paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))'
         }}>
           <div className="flex flex-row gap-2" style={{
@@ -284,7 +306,7 @@ function Home() {
                       {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus30.time || '-'}
+                      {nextBus30.time || '-'} {nextBus30.minutesUntil !== null && nextBus30.minutesUntil > 60 ? `${formatTime(nextBus30.minutesUntil)} 후` : ""}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -327,7 +349,7 @@ function Home() {
                       {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus34.time || '-'}
+                      {nextBus34.time || '-'} {nextBus34.minutesUntil !== null && nextBus34.minutesUntil > 60 ? `${formatTime(nextBus34.minutesUntil)} 후` : ""}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
@@ -370,7 +392,7 @@ function Home() {
                       {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
                     </span>
                     <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus341.time || '-'}
+                      {nextBus341.time || '-'} {nextBus341.minutesUntil !== null && nextBus341.minutesUntil > 60 ? `${formatTime(nextBus341.minutesUntil)} 후` : ""}
                     </span>
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
