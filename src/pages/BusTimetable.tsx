@@ -373,24 +373,39 @@ function BusTimetable() {
         {/* 헤더 */}
         <div className="w-full flex justify-between items-center p-[8px]">
           {isPWA ? (
-            <div className="flex items-center gap-[8px] p-[8px]">
-              <div className="w-8 h-8 bg-[#D9D9D9] dark:bg-[#3A3A3C] rounded-sm shadow-sm">
-                <img src="/resources/images/logo.png" alt="로고" />
+            <div className="flex-1 flex items-start justify-start w-full max-w-[480px]">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-[2px] overflow-hidden shadow-sm cursor-pointer">
+                  <img
+                    src="/resources/images/logo.png"
+                    alt="logo"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h1 className="text-xl font-semibold text-[#D1D1D6] cursor-pointer">
+                  <span className="text-black/50 dark:text-white/50">원주 버스 </span>
+                  <span className="text-[#113972] dark:text-white">{data.busNumber}</span>
+                </h1>
               </div>
-              <h1 className="text-xl font-semibold leading-[23.87px]">
-                <span className="text-black/50 dark:text-white/50">원주 버스 </span>
-                <span className="text-[#113972] dark:text-white">{data.busNumber}</span>
-              </h1>
             </div>
+
           ) : (
             <Link to="/" className="flex items-center gap-[8px] p-[8px] hover:opacity-80 transition-opacity">
-              <div className="w-8 h-8 bg-[#D9D9D9] dark:bg-[#3A3A3C] rounded-sm shadow-sm">
-                <img src="/resources/images/logo.png" alt="로고" />
+              <div className="flex-1 flex items-start justify-start w-full max-w-[480px]">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-[2px] overflow-hidden shadow-sm cursor-pointer">
+                    <img
+                      src="/resources/images/logo.png"
+                      alt="logo"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <h1 className="text-xl font-semibold text-[#D1D1D6] cursor-pointer">
+                    <span className="text-black/50 dark:text-white/50">원주 버스 </span>
+                    <span className="text-[#113972] dark:text-white">{data.busNumber}</span>
+                  </h1>
+                </div>
               </div>
-              <h1 className="text-xl font-semibold leading-[23.87px]">
-                <span className="text-black/50 dark:text-white/50">원주 버스 </span>
-                <span className="text-[#113972] dark:text-white">{data.busNumber}</span>
-              </h1>
             </Link>
           )}
           <div className="flex items-end gap-[16px] px-[8px] pt-[4px]">
