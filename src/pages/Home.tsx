@@ -283,12 +283,25 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 30
                     </span>
-                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
-                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
-                    </span>
-                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus30.time || '-'}
-                    </span>
+                    {nextBus30.minutesUntil !== null && nextBus30.minutesUntil >= 60 ? (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus30.time}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {formatTime(nextBus30.minutesUntil)} 후
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {nextBus30.time || '-'}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
                     <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
@@ -302,12 +315,25 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 30
                     </span>
-                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
-                      {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
-                    </span>
-                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus30.time || '-'} {nextBus30.minutesUntil !== null && nextBus30.minutesUntil > 60 ? `${formatTime(nextBus30.minutesUntil)} 후` : ""}
-                    </span>
+                    {nextBus30.minutesUntil !== null && nextBus30.minutesUntil >= 60 ? (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus30.time}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {formatTime(nextBus30.minutesUntil)} 후
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus30.minutesUntil !== null ? `${nextBus30.minutesUntil}분 후` : '종료'}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {nextBus30.time || '-'}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
                     <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
@@ -326,12 +352,25 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 34
                     </span>
-                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
-                      {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
-                    </span>
-                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus34.time || '-'}
-                    </span>
+                    {nextBus34.minutesUntil !== null && nextBus34.minutesUntil >= 60 ? (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus34.time}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {formatTime(nextBus34.minutesUntil)} 후
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {nextBus34.time || '-'}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
                     <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
@@ -345,12 +384,25 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50">
                       원주 버스 34
                     </span>
-                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
-                      {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
-                    </span>
-                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus34.time || '-'} {nextBus34.minutesUntil !== null && nextBus34.minutesUntil > 60 ? `${formatTime(nextBus34.minutesUntil)} 후` : ""}
-                    </span>
+                    {nextBus34.minutesUntil !== null && nextBus34.minutesUntil >= 60 ? (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus34.time}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {formatTime(nextBus34.minutesUntil)} 후
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus34.minutesUntil !== null ? `${nextBus34.minutesUntil}분 후` : '종료'}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {nextBus34.time || '-'}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
                     <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
@@ -369,12 +421,25 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
                       원주 버스 34-1
                     </span>
-                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
-                      {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
-                    </span>
-                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus341.time || '-'}
-                    </span>
+                    {nextBus341.minutesUntil !== null && nextBus341.minutesUntil >= 60 ? (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus341.time}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {formatTime(nextBus341.minutesUntil)} 후
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {nextBus341.time || '-'}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
                     <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
@@ -388,12 +453,25 @@ function Home() {
                     <span className="text-[12px] font-semibold leading-[20px] text-black/50 dark:text-white/50 -mr-[10px]">
                       원주 버스 34-1
                     </span>
-                    <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
-                      {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
-                    </span>
-                    <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
-                      {nextBus341.time || '-'} {nextBus341.minutesUntil !== null && nextBus341.minutesUntil > 60 ? `${formatTime(nextBus341.minutesUntil)} 후` : ""}
-                    </span>
+                    {nextBus341.minutesUntil !== null && nextBus341.minutesUntil >= 60 ? (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus341.time}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {formatTime(nextBus341.minutesUntil)} 후
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-[20px] font-semibold leading-[30px] text-[#113972] dark:text-white -mr-[10px]">
+                          {nextBus341.minutesUntil !== null ? `${nextBus341.minutesUntil}분 후` : '종료'}
+                        </span>
+                        <span className="text-xs font-semibold leading-[20px] text-[#113972] dark:text-white">
+                          {nextBus341.time || '-'}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
                     <path d="M8.43 6.43L14.98 12L8.43 17.57" stroke="currentColor" strokeWidth="2" className="text-[#113972] dark:text-white" />
