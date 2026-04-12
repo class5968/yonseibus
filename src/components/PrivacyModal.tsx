@@ -85,7 +85,7 @@ export function PrivacyModal({ onClose }: PrivacyModalProps) {
         {/* 헤더 */}
         <div className="w-full flex justify-between items-center p-2 flex-shrink-0">
           <div className="flex items-center gap-2 p-2">
-            <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">
+            <div className="w-8 h-8 rounded-[2px] overflow-hidden shadow-sm">
               <img src="/resources/images/logo.png" alt="logo" className="w-full h-full object-cover" />
             </div>
             <h1 className="text-[20px] font-semibold leading-[1.19] text-[#113972] dark:text-white">개인정보 처리방침</h1>

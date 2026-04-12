@@ -10,7 +10,7 @@ function Privacy() {
       <div className="sticky top-0 bg-[#F7F7F9] dark:bg-[#121212] z-10">
         <div className="flex items-center justify-between px-2 py-2">
           <Link to="/" className="flex items-center gap-2 px-2 py-2">
-            <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm">
+            <div className="w-8 h-8 rounded-[2px] overflow-hidden shadow-sm">
               <img
                 src="/resources/images/logo.png"
                 alt="logo"

@@ -427,7 +427,7 @@ export function BusInfoModal({ busNumber, onClose }: BusInfoModalProps) {
         {/* 헤더 */}
         <div className="w-full flex justify-between items-center p-2 flex-shrink-0">
           <div className="flex items-center gap-2 p-2">
-            <div className="w-8 h-8 bg-[#D9D9D9] dark:bg-[#3A3A3C] rounded-sm shadow-sm">
+            <div className="w-8 h-8 bg-[#D9D9D9] dark:bg-[#3A3A3C] rounded-[2px] shadow-sm">
               <img src="/resources/images/logo.png" alt="로고" />
             </div>
             <h1 className="text-xl font-semibold leading-[23.87px]">

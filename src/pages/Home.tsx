@@ -214,7 +214,7 @@ function Home() {
       <div className={`relative z-10 w-full flex flex-col justify-end items-center ${isPWA ? 'h-[calc(100vh-env(safe-area-inset-bottom))]' : 'react-webkit'}`}>
         <div className="flex-1 flex items-start justify-start w-full max-w-[480px] p-4">
           <div className="flex items-center gap-2" onClick={handleLogoClick}>
-            <div className="w-8 h-8 rounded-sm overflow-hidden shadow-sm cursor-pointer">
+            <div className="w-8 h-8 rounded-[2px] overflow-hidden shadow-sm cursor-pointer">
               <img
                 src="/resources/images/logo.png"
                 alt="logo"
