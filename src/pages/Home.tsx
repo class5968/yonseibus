@@ -2,7 +2,11 @@ import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { BusInfoModal } from '../components/BusInfoModal'
 import { PrivacyModal } from '../components/PrivacyModal'
+import { NoticeModal } from '../components/NoticeModal'
 import { getDeployID } from '../utils/updatePWA';
+
+// 공지 내용이 바뀌면 이 키를 변경하여 "다시 보지 않기" 상태를 초기화합니다.
+const NOTICE_KEY = 'notice-dismissed-2026-hydrogen-maintenance'
 
 interface NextBusInfo {
   minutesUntil: number | null
@@ -37,6 +41,7 @@ function Home() {
   const [nextBus341, setNextBus341] = useState<NextBusInfo>({ minutesUntil: null, time: null })
   const [selectedBus, setSelectedBus] = useState<string | null>(null)
   const [showPrivacy, setShowPrivacy] = useState(false)
+  const [showNotice, setShowNotice] = useState(false)
   const [isPWA, setIsPWA] = useState(false)
   const [devMode, setDevMode] = useState(false)
   const [logoClickCount, setLogoClickCount] = useState(0)
@@ -143,6 +148,26 @@ function Home() {
       document.removeEventListener('touchmove', preventScroll)
     }
   }, [])
+
+  useEffect(() => {
+    try {
+      const dismissed = localStorage.getItem(NOTICE_KEY)
+      if (dismissed !== 'true') {
+        setShowNotice(true)
+      }
+    } catch {
+      setShowNotice(true)
+    }
+  }, [])
+
+  const handleDismissNoticeForever = () => {
+    try {
+      localStorage.setItem(NOTICE_KEY, 'true')
+    } catch {
+      // localStorage 사용 불가 시 무시
+    }
+    setShowNotice(false)
+  }
 
   const calculateNextBus = (schedule: string[]): NextBusInfo => {
     const now = new Date()
@@ -491,6 +516,12 @@ function Home() {
       )}
       {isPWA && showPrivacy && (
         <PrivacyModal onClose={() => setShowPrivacy(false)} />
+      )}
+      {showNotice && (
+        <NoticeModal
+          onClose={() => setShowNotice(false)}
+          onDismissForever={handleDismissNoticeForever}
+        />
       )}
     </div>
   )
