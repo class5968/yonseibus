@@ -125,6 +125,25 @@ function BusTimetable() {
     )
   }
 
+  const SUSPENDED_MARKER = '(미운행)'
+
+  const renderTime = (time: string | undefined) => {
+    if (!time || time === '-') {
+      return <span className="text-base font-medium leading-5 text-black dark:text-white">{time || '-'}</span>
+    }
+
+    if (time.includes(SUSPENDED_MARKER)) {
+      const label = time.replace(SUSPENDED_MARKER, '')
+      return (
+        <span className="text-base font-medium leading-5 text-black/40 dark:text-white/40 line-through decoration-red-500/70 decoration-2">
+          {label}
+        </span>
+      )
+    }
+
+    return <span className="text-base font-medium leading-5 text-black dark:text-white">{time}</span>
+  }
+
   const renderTimetable = () => {
     const timetable = data.timetable
 
@@ -180,14 +199,10 @@ function BusTimetable() {
                     </span>
                   </div>
                   <div className="flex-1 flex justify-center items-center py-2.5 px-2.25 h-8">
-                    <span className="text-base font-medium leading-5 text-black dark:text-white">
-                      {yonseiTimes[i] || '-'}
-                    </span>
+                    {renderTime(yonseiTimes[i])}
                   </div>
                   <div className="flex-1 flex justify-center items-center py-2.5 px-2.25 h-8">
-                    <span className="text-base font-medium leading-5 text-black dark:text-white">
-                      {jangyangriTimes[i] || '-'}
-                    </span>
+                    {renderTime(jangyangriTimes[i])}
                   </div>
                 </div>
               )
@@ -257,14 +272,10 @@ function BusTimetable() {
                     </span>
                   </div>
                   <div className="flex-1 flex justify-center items-center py-2.5 px-2.25 h-8">
-                    <span className="text-base font-medium leading-5 text-black dark:text-white">
-                      {yonseiTimes[i] || '-'}
-                    </span>
+                    {renderTime(yonseiTimes[i])}
                   </div>
                   <div className="flex-1 flex justify-center items-center py-2.5 px-2.25 h-8">
-                    <span className="text-base font-medium leading-5 text-black dark:text-white">
-                      {jangyangriTimes[i] || '-'}
-                    </span>
+                    {renderTime(jangyangriTimes[i])}
                   </div>
                 </div>
               )
@@ -335,19 +346,13 @@ function BusTimetable() {
                     </span>
                   </div>
                   <div className="flex-1 flex justify-center items-center py-2.5 px-2.25 h-8">
-                    <span className="text-base font-medium leading-5 text-black dark:text-white">
-                      {hoechonTimes[i] || '-'}
-                    </span>
+                    {renderTime(hoechonTimes[i])}
                   </div>
                   <div className="flex-1 flex justify-center items-center py-2.5 px-2.25 h-8">
-                    <span className="text-base font-medium leading-5 text-black dark:text-white">
-                      {studentHallTimes[i] || '-'}
-                    </span>
+                    {renderTime(studentHallTimes[i])}
                   </div>
                   <div className="flex-1 flex justify-center items-center py-2.5 px-2.25 h-8">
-                    <span className="text-base font-medium leading-5 text-black dark:text-white">
-                      {jangyangriTimes[i] || '-'}
-                    </span>
+                    {renderTime(jangyangriTimes[i])}
                   </div>
                 </div>
               )
