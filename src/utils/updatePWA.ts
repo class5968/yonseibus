@@ -1,3 +1,5 @@
+import { isPWA } from './pwa';
+
 const CURRENT_DEPLOYMENT_ID = import.meta.env.VITE_VERCEL_DEPLOYMENT_ID || import.meta.env.VITE_APP_VERSION || 'local';
 
 export function getDeployID() {
@@ -6,6 +8,9 @@ export function getDeployID() {
 
 export async function updatePWA() {
     if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !navigator.serviceWorker) return;
+
+    // 버전 자동 업데이트 알림은 PWA(standalone)로 실행 중일 때만 동작합니다.
+    if (!isPWA()) return;
 
     const savedDeploymentId = localStorage.getItem('last_deployment_id');
 
