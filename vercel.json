@@ -1,0 +1,18 @@
+{
+  "redirects": [
+    {
+      "source": "/:path((?!sw\\.js$).*)",
+      "destination": "https://yonseibus-v2.vercel.app/:path",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    }
+  ]
+}

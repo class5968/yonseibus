@@ -1,190 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0  viewport-fit=cover">
-    <meta name="theme-color" content="#000000">
-    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="background-color" content="#000000">
-    <meta name="background-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-    <meta name="background-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>ㅇㅅㅂㅅ</title>
-    <link rel="stylesheet" href="/assets/style.css">
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
-    <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous"/>
-</head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E8JWHSK3DX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-E8JWHSK3DX');
-</script>
-<body class="background">
-    <div class="home" style="width: 100vw; height: 100vh; align-items: center; justify-content: center; display: flex; flex-direction: column; gap: 16px; overflow-y: hidden; overflow-x: hidden;">
-        <img src="/assets/logo.png" style="width: 128px; border-radius: 8px; box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.12);">
-        <div style="display: flex;">
-            <div class="mainpagelogotextdark">
-                YONSEI
-            </div>
-            <div class="mainpagelogotextlight">
-                BUS
-            </div>
-        </div>
-        <div style="height: 160px;">
-
-        </div>
-    </div>
-    <div class="whenthefbackground">
-        <div class="whenthef">
-            <a class="whenbusnew" href="/30">
-                <div class="left">
-                    <div class="whenbusnumber">
-                        원주 버스 30
-                    </div>
-                    <div class="midrow">
-                        <div class="whenbuseta" id="eta30">
-                            3분 후
-                        </div>
-                        <div class="right">
-                        </div>
-                    </div>
-                    <div class="whenbustime" id="time30">
-                        12:45
-                    </div>
-                </div>
-            </a>
-            <a class="whenbusnew" href="/34">
-                <div class="left">
-                    <div class="whenbusnumber">
-                        원주 버스 34
-                    </div>
-                    <div class="midrow">
-                        <div class="whenbuseta" id="eta34">
-                            3분 후
-                        </div>
-                        <div class="right">
-                        </div>
-                    </div>
-                    <div class="whenbustime" id="time34">
-                        12:45
-                    </div>
-                </div>
-            </a>
-            <a class="whenbusnew" href="/34-1">
-                <div class="left">
-                    <div class="whenbusnumber">
-                        원주 버스 34-1
-                    </div>
-                    <div class="midrow">
-                        <div class="whenbuseta" id="eta341">
-                            3분 후
-                        </div>
-                        <div class="right">
-                        </div>
-                    </div>
-                    <div class="whenbustime" id="time341">
-                        12:45
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
-    <a href="/privacy/" class="privacybutton">
-        개인정보 처리방침
-    </a>
-</body>
-<script>
-const busSchedules = {
-    weekday: {
-        30: ["07:05", "07:45", "08:15", "08:55", "09:15", "09:35", "09:55", "10:25", "11:10", "11:35", "12:00", "12:25", "12:50", "13:15", "13:55", "14:20", "14:45", "15:10", "15:35", "16:10", "16:50", "17:20", "17:45", "18:20", "18:55", "19:20", "19:40", "20:05", "20:30", "21:15", "22:10", "23:00"],
-        34: ["06:32", "07:40", "08:15", "08:35", "09:33", "10:08", "10:58", "11:48", "12:18", "12:43", "13:18", "13:48", "14:18", "14:43", "15:15", "16:13", "16:38", "17:43", "18:23", "19:28", "19:53", "20:13", "20:53"],
-        341: ["06:39", "07:44", "08:19", "08:54", "09:14", "09:36", "10:14", "10:39", "11:09", "11:31", "11:49", "12:29", "12:59", "13:34", "14:04", "14:24", "14:59", "15:29", "15:44", "16:19", "16:54", "17:14", "17:49", "18:06", "18:29", "18:54", "19:14", "19:34", "19:59", "20:34", "21:04", "21:24"]
-    },
-    weekend: {
-        30: ["07:05", "07:45", "08:15", "08:55", "09:15", "09:35", "09:55", "10:25", "11:10", "11:35", "12:00", "12:25", "12:50", "13:15", "13:55", "14:20", "14:45", "15:10", "15:35", "16:10", "16:50", "17:20", "17:45", "18:20", "18:55", "19:20", "19:40", "20:05", "20:30", "21:15", "22:10", "23:00"],
-        34: ["06:33", "06:50", "07:45", "08:43", "09:38", "10:28", "11:28", "12:03", "12:28", "13:18", "13:43", "14:23", "15:05", "16:00", "16:43", "16:55", "17:53", "18:53", "19:18", "19:50", "21:03"],
-        341: ["06:51", "07:54", "08:24", "08:54", "09:19", "09:44", "10:09", "10:36", "11:09", "11:34", "12:09", "12:34", "12:59", "13:24", "14:04", "14:34", "15:11", "15:39", "16:06", "16:26", "16:59", "17:29", "18:04", "18:21", "18;59", "19:34", "20:04", "20:19", "20:34", "21:09"]
-    }
-};
-
-// 현재 요일에 맞는 시간표 선택
-const today = new Date();
-const isWeekend = today.getDay() === 0 || today.getDay() === 6;
-const schedule = isWeekend ? busSchedules.weekend : busSchedules.weekday;
-
-function getNextBusTime(busNumber) {
-    const now = new Date();
-    const currentTime = now.getHours() * 60 + now.getMinutes();
-    const times = schedule[busNumber];
-
-    for (let time of times) {
-        let [h, m] = time.split(":").map(Number);
-        let busTime = h * 60 + m;
-        
-        if (busTime > currentTime) {
-    let minutesLeft = busTime - currentTime;
-    let hours = Math.floor(minutesLeft / 60);
-    let minutes = minutesLeft % 60;
-
-    // 시간 문자열 파싱 후 앞자리 0 제거
-    let [h, m] = time.split(":").map(Number); // Number()로 앞자리 0 자동 제거
-    let formattedTime = `${h}:${String(m).padStart(2, "0")}`; // 분은 항상 두 자리
-
-    // ETA에 표시 (예: 7:05)
-    document.getElementById(`eta${busNumber}`).innerText = formattedTime;
-
-    // N시간 N분 후 출발
-    let timeStr = "";
-    if (hours > 0) timeStr += `${hours}시간 `;
-    timeStr += `${minutes}분 후`;
-
-    document.getElementById(`time${busNumber}`).innerText = timeStr;
-    return;
-}
-
-    }
-
-    // 운행 종료 시 처리
-    document.getElementById(`eta${busNumber}`).innerText = "종료";
-    document.getElementById(`time${busNumber}`).innerText = "-";
-}
-
-// 1분마다 업데이트
-function updateBusTimes() {
-    getNextBusTime(30);
-    getNextBusTime(34);
-    getNextBusTime(341);
-}
-
-// 최초 실행
-updateBusTimes();
-
-// 1분(60000ms)마다 갱신
-setInterval(updateBusTimes, 60000);
-
-</script>
-<script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
-  <script>
-  (function () {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register('/sw.js').then(function (registration) {
-        console.log(registration);
-      }, function (err) {
-        console.log(err)
-      });
-    }
-  })();
-</script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>연세버스</title>
+    <meta http-equiv="refresh" content="0; url=https://yonseibus-v2.vercel.app/" />
+    <script>
+      (function () {
+        var target = 'https://yonseibus-v2.vercel.app';
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) { r.unregister(); });
+          });
+        }
+        location.replace(target + location.pathname + location.search + location.hash);
+      })();
+    </script>
+  </head>
+  <body style="background:#000;color:#fff;font-family:sans-serif">
+    <p>연세버스가 <a href="https://yonseibus-v2.vercel.app/" style="color:#fff">yonseibus-v2.vercel.app</a>으로 이동했습니다.</p>
+  </body>
 </html>
